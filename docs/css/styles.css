@@ -339,12 +339,6 @@ pre, code, kbd, samp {
   border-radius: 4px; margin: 16px auto 0;
 }
 
-/* ── BOB 101 VIDEO ── */
-.bob-101 { margin-bottom: 40px; text-align: center; }
-.bob-101-title { font-size: 1.4rem; font-weight: 800; color: var(--text); }
-.bob-101-sub { color: var(--muted); margin: 6px 0 14px; font-size: 1rem; }
-.bob-101 video { display: block; width: 100%; max-width: 900px; margin: 0 auto 8px; border-radius: 8px; background: #000; }
-
 /* ── BUBBLE TRACK CARDS ── */
 .tracks-stream { display: flex; flex-direction: column; gap: 28px; }
 
@@ -492,11 +486,6 @@ pre, code, kbd, samp {
   padding: 28px 28px 28px 24px;
 }
 .detail-intro { font-size: 0.98rem; color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
-.overview-video { margin-bottom: 24px; }
-.overview-video-title { font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 10px; }
-.overview-video video { display: block; width: 100%; max-width: 900px; border-radius: 8px; background: #000; margin-bottom: 8px; }
-.overview-video--small video { max-width: 520px; }
-.overview-video-link { display: inline-block; font-size: 0.9rem; margin-bottom: 12px; }
 
 
 /* ── USE CASES ── */

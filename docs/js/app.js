@@ -132,9 +132,7 @@
   // window.FLIGHT400_TRACK_PREFIX is retained for backwards compatibility
   // but is superseded by the local-override mechanism above.
 
-  var DEFAULT_TRACK_SLUGS = ['setup', 'overview', 'track-5', 'track-2', 'track-1', 'track-7', 'track-3', 'track-4', 'track-6'];
-  // Tracks shown inside the collapsed "Additional Exercises" group (in load order, so track-7 is first).
-  var ADDITIONAL_SLUGS = ['track-7', 'track-3', 'track-4', 'track-6'];
+  var DEFAULT_TRACK_SLUGS = ['setup', 'overview', 'track-5', 'track-1', 'track-2', 'track-7', 'track-3', 'track-4', 'track-6'];
   // Tracks shown inside the collapsible "Environment Setup" group (index.html only).
   var SETUP_SLUGS = ['setup'];
   var cfgTracks = (window.FLIGHT400_CONFIG || {}).tracks;
@@ -148,8 +146,6 @@
   var localBase = window.location.pathname.replace(/\/?$/, '/');
 
   var stream = document.getElementById('tracks-stream');
-  var extraGroup = null;   // created when the first additional track loads
-  var extraInner = null;
   var setupGroup = null;   // created when the setup track loads (index.html only)
   var setupInner = null;
 
@@ -173,31 +169,6 @@
       this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       if (isOpen) {
         setupInner.querySelectorAll('.bubble-card').forEach(function (c) { c.classList.add('bubble-in'); });
-      }
-    });
-  }
-
-  // Builds the collapsed "Additional Exercises" group and returns its inner container.
-  function createExtraGroup() {
-    extraGroup = document.createElement('div');
-    extraGroup.className = 'extra-group';
-    extraGroup.innerHTML =
-      '<button class="extra-toggle" type="button" aria-expanded="false" aria-controls="extra-body">' +
-        '<span class="extra-toggle-label">Additional Labs</span>' +
-        '<span class="card-chevron" aria-hidden="true">' +
-          '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l5 5 5-5"/></svg>' +
-        '</span>' +
-      '</button>' +
-      '<div class="extra-body" id="extra-body"><div class="extra-body-inner"></div></div>';
-    stream.appendChild(extraGroup);
-    extraInner = extraGroup.querySelector('.extra-body-inner');
-
-    extraGroup.querySelector('.extra-toggle').addEventListener('click', function () {
-      var isOpen = extraGroup.classList.toggle('extra-open');
-      this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      if (isOpen) {
-        // Cards inside the collapsed group never intersect the viewport, so reveal them directly.
-        extraInner.querySelectorAll('.bubble-card').forEach(function (c) { c.classList.add('bubble-in'); });
       }
     });
   }
@@ -234,15 +205,11 @@
       .then(function (html) {
         var wrapper = document.createElement('div');
         wrapper.innerHTML = html;
-        if (ADDITIONAL_SLUGS.indexOf(slug) !== -1) {
-          if (!extraGroup) createExtraGroup();
-          while (wrapper.firstChild) extraInner.appendChild(wrapper.firstChild);
-        } else if (collapseSetup && SETUP_SLUGS.indexOf(slug) !== -1) {
+        if (collapseSetup && SETUP_SLUGS.indexOf(slug) !== -1) {
           if (!setupGroup) createSetupGroup();
           while (wrapper.firstChild) setupInner.appendChild(wrapper.firstChild);
         } else {
-          // Keep main tracks above the Additional Exercises group, whatever the configured order.
-          while (wrapper.firstChild) stream.insertBefore(wrapper.firstChild, extraGroup);
+          while (wrapper.firstChild) stream.appendChild(wrapper.firstChild);
         }
         loadTrackSlug(index + 1);
       })
