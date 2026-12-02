@@ -26,11 +26,11 @@
  *                        reactUrl = 'http://localhost:' + devPort
  *
  * tracks        Optional. Array of track slugs to display, in order.
- *               Omit this field entirely to show all 8 tracks (the default).
+ *               Omit this field entirely to show all 7 tracks (the default).
  *               When provided, this list completely replaces the default —
  *               only the specified tracks will load, in the order given.
  *               Valid slugs: 'setup', 'track-1', 'track-2', 'track-3',
- *                            'track-4', 'track-5', 'track-6', 'track-7'
+ *                            'track-4', 'track-5', 'track-6'
  *               Example (show only setup + tracks 1, 3, 4):
  *                 tracks: ['setup', 'track-1', 'track-3', 'track-4']
  *

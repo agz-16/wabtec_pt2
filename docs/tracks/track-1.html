@@ -9,12 +9,12 @@
       <div class="card-label">Lab 2</div>
       <div class="card-title">End-to-End Application and Process Discovery</div>
       <div class="card-desc">
-        Trace how an agent picked on the Flight400 logon screen ends up on a new reservation. Start from one program, find its caller and execution path, and produce a reusable trace document.
+        Use Bob to trace how an agent selected on the Flight400 logon screen is associated with a new reservation.
         <p class="mt-s"><strong>What you’ll do:</strong></p>
-        <p class="mt-xs"><strong>1. Understand the program.</strong> Ask Bob to read the <code>FRS401</code> source and explain what it does.</p>
-        <p class="mt-xs"><strong>2. Trace the path and business rules.</strong> Follow one agent selection from the caller through <code>FRS401</code> and back, with the files it touches.</p>
-        <p class="mt-xs"><strong>3. Generate and refine the trace document.</strong> Produce <code>FRS401_Process_Trace.md</code> with a sequence diagram and cited steps, then correct anything that is unverified.</p>
-        <p class="mt-s"><strong>Why it matters:</strong> Knowing how one program fits into a business process usually means reading several members by hand. With Bob, you can rebuild the execution path, call tree, business rules and files touched in minutes, and still check every claim against the source.</p>
+        <p class="mt-xs"><strong>1. Understand one program.</strong> Ask Bob what <code>FRS401</code> does.</p>
+        <p class="mt-xs"><strong>2. Trace the process.</strong> Find the program that calls it, follow the execution path, and see the business rules and files involved.</p>
+        <p class="mt-xs"><strong>3. Document and refine.</strong> Generate a reusable Markdown document, <code>FRS401_Process_Trace.md</code>, then correct anything that is unverified.</p>
+        <p class="mt-s"><strong>Why it matters:</strong> Bob can follow a process across several programs and write it up with source references, so you can check every step.</p>
       </div>
       <div class="card-meta">
         <span class="card-tag">~20 min</span>
@@ -29,13 +29,13 @@
   <div class="card-detail">
     <div class="card-detail-inner">
 
-      <div class="detail-intro">This lab is a read-only walk through the source of one program. You will open the <code>FRS401</code> member in <code>QRPGSRC</code> in library <code>FLGHT4nn</code> and run four prompts in order in the same Bob task. No application source or business records are modified.</div>
+      <div class="detail-intro">In this hands-on exercise, use IBM Bob to trace how an agent selected on the Flight400 logon screen is associated with a new reservation. In Code for IBM i, open the <code>FRS401</code> member in <code>QRPGSRC</code> under your assigned Flight400 library, <code>FLGHT4nn</code>. Start a new Bob task and run the four prompts below in sequence within the same conversation. You will understand the individual program, discover its caller and execution path, identify business rules and file interactions, and generate a reusable Markdown document (<code>FRS401_Process_Trace.md</code>). This is a read-only source walkthrough. No application source or business records should be modified.</div>
 
       <div class="use-cases">
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">2.1 — Open FRS401 and Start a Bob Task</div>
+            <div class="uc-title">2.1 — Understand the Individual Program</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
@@ -43,39 +43,15 @@
               <div class="mode-step">
                 <div class="step-num">1</div>
                 <div class="step-body">
-                  <div class="step-title">Open the member</div>
-                  <div class="step-desc">In the <strong>Code for IBM i</strong> sidebar, expand your library <code>FLGHT4nn</code>, then expand <code>QRPGSRC</code> and open the <code>FRS401</code> member. This program lets an agent pick from a list on the Flight400 logon flow.</div>
-                  <div class="info-box">Do not open <code>FRS401B</code>. It is an older copy of the program.</div>
+                  <div class="step-desc">In Code for IBM i, open the <code>FRS401</code> member in <code>QRPGSRC</code> under <code>FLGHT4nn</code>. Then start a new Bob task in <strong>IBM i Developer</strong> mode with <strong>(QSYS) Library List</strong> as the scope.</div>
                 </div>
               </div>
               <div class="mode-step">
                 <div class="step-num">2</div>
                 <div class="step-body">
-                  <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
-                  <div class="step-title">Start a new Bob task</div>
-                  <div class="step-desc">Start a new Bob task. Check that the mode is <strong>IBM i Developer</strong>. Click the <strong>+ (Scope) button</strong> and select <strong>(QSYS) Library List</strong> as the context scope. Make sure <code>FLGHT4nn</code> is in the library list. Keep this one task open for all four prompts.</div>
-                  <div class="info-box">If you don’t see <strong>IBM i Developer</strong> mode, click the <strong>+</strong> button on the left side of the chat panel to add it.</div>
-                </div>
-              </div>
-            </div>
-          </div></div>
-        </div>
-
-        <div class="use-case">
-          <div class="use-case-header">
-            <div class="uc-title">2.2 — Understand the Individual Program</div>
-            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
-          </div>
-          <div class="uc-body"><div class="uc-body-inner">
-            <div class="mode-steps">
-              <div class="mode-step">
-                <div class="step-num">1</div>
-                <div class="step-body">
-                  <div class="step-desc">Paste this prompt into Bob:</div>
+                  <div class="step-desc">Copy and paste into Bob:</div>
                   <div class="step-prompt"><pre>Read the RPG source member FLGHT4nn/QRPGSRC(FRS401). Confirm the exact member you read, explain what it does in one sentence, and quote one RPG statement that supports your explanation. Keep this read-only.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="info-box">Bob should name the exact member it read, give a one-sentence purpose, and quote one RPG statement that supports it.</div>
-                  <div class="info-box">If Bob names anything other than <code>FLGHT4nn/QRPGSRC(FRS401)</code>, such as <code>FRS401B</code> or another library, send the prompt again with the full library path.</div>
-                  <div class="info-box">Bob may pause and ask for approval to read a member. Click <strong>Approve</strong> each time to continue.</div>
+                  <div class="info-box">Bob may pause and ask for approval. Click <strong>Approve</strong> each time to continue.</div>
                 </div>
               </div>
             </div>
@@ -84,7 +60,7 @@
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">2.3 — Discover the Execution Path and Program Relationships</div>
+            <div class="uc-title">2.2 — Discover the Execution Path and Program Relationships</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
@@ -92,15 +68,12 @@
               <div class="mode-step">
                 <div class="step-num">1</div>
                 <div class="step-body">
-                  <div class="step-desc">In the same task, paste this follow-up prompt:</div>
+                  <div class="step-desc">Copy and paste as a follow-up:</div>
                   <div class="step-prompt"><pre>Using FLGHT4nn/QRPGSRC(FRS401), trace one successful agent selection from the caller through FRS401 and back to the caller.
 
 Explain how FRS401 reads agents from AGENTSL, populates and displays the FRS401DF subfile, handles option 1, and returns the selected agent through PAGENT. Cite the source member and relevant statement or line for each step.
 
 Verify a caller by finding its actual call to FRS401. If you can read that caller’s source, show where it receives and uses the returned value. Flag any step you cannot verify. Keep this read-only.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="info-box">Bob should walk through reading the <code>AGENTSL</code> file, filling and showing the <code>FRS401DF</code> subfile, handling option 1, and returning the selected agent through <code>PAGENT</code>. It should find the real call to <code>FRS401</code> in a caller and flag any step it cannot verify.</div>
-                  <div class="info-box">Tracing across several members can take many reads. Bob may pause and ask for approval. Click <strong>Approve</strong> each time to continue.</div>
-                  <div class="info-box">This lab is read-only. If Bob offers to edit, compile or save a file, decline, say “Keep this read-only”, and continue.</div>
                 </div>
               </div>
             </div>
@@ -109,7 +82,7 @@ Verify a caller by finding its actual call to FRS401. If you can read that calle
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">2.4 — Generate Reusable Technical Documentation</div>
+            <div class="uc-title">2.3 — Generate Reusable Technical Documentation</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
@@ -117,7 +90,7 @@ Verify a caller by finding its actual call to FRS401. If you can read that calle
               <div class="mode-step">
                 <div class="step-num">1</div>
                 <div class="step-body">
-                  <div class="step-desc">In the same task, paste this follow-up prompt:</div>
+                  <div class="step-desc">Copy and paste as a follow-up:</div>
                   <div class="step-prompt"><pre>Review the source for two details in the trace: the function-key dispatch to @F04SR and the order of F10 handling and @ERRCK in FRS000, and the ADDORD output specification in FRS001.
 
 Then generate one Markdown document named FRS401_Process_Trace.md for a developer new to Flight400. Include a short process summary, a Mermaid sequence diagram, and a table of key steps with source member and line references.
@@ -125,9 +98,12 @@ Then generate one Markdown document named FRS401_Process_Trace.md for a develope
 Show the agent name returning through PAGENT/AGNTNM and the agent number flowing into FRS001 through AGENT#. Label FRS001 as the CREATE branch. Flag anything you could not confirm from source.
 
 Return the Markdown in chat. Keep the IBM i source read-only.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="info-box">Bob should return a short process summary, a Mermaid sequence diagram, and a table of key steps with source members and line references. The agent name returns through <code>PAGENT</code>/<code>AGNTNM</code> and the agent number flows into <code>FRS001</code> as <code>AGENT#</code>, with <code>FRS001</code> labelled as the CREATE branch.</div>
-                  <div class="info-box">The document is returned in chat only. Nothing is saved to the IBM i.</div>
-                  <div class="info-box">If the Mermaid sequence diagram shows as plain text, ask Bob to return only the Mermaid block in a fenced <code>mermaid</code> code block, or paste it into a Mermaid viewer.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-desc">Review the generated sequence diagram, parameter flow, and source references. Open the members and lines Bob cites and check them against the source.</div>
                 </div>
               </div>
             </div>
@@ -136,7 +112,7 @@ Return the Markdown in chat. Keep the IBM i source read-only.</pre><button class
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">2.5 — Review, Refine and Validate</div>
+            <div class="uc-title">2.4 — Refine and Validate the Documentation</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
@@ -144,29 +120,12 @@ Return the Markdown in chat. Keep the IBM i source read-only.</pre><button class
               <div class="mode-step">
                 <div class="step-num">1</div>
                 <div class="step-body">
-                  <div class="step-title">Check the document against the source</div>
-                  <div class="step-desc">Before you refine, review the generated document. Open the members and lines Bob cited and check them yourself:
-                    <ul class="detail-list">
-                      <li>The sequence diagram matches the source: the caller, <code>FRS401</code>, and the flow into <code>FRS001</code>.</li>
-                      <li>The parameter flow is right: the agent name returns through <code>PAGENT</code>/<code>AGNTNM</code> and the agent number reaches <code>FRS001</code> as <code>AGENT#</code>.</li>
-                      <li>Each cited member and line number shows the statement Bob says it does.</li>
-                      <li>Anything Bob flagged as unconfirmed is still marked that way.</li>
-                    </ul>
-                  </div>
-                  <div class="info-box">If a cited line or statement does not match the source, ask Bob to re-cite it from the source or to mark the item as unverified.</div>
-                </div>
-              </div>
-              <div class="mode-step">
-                <div class="step-num">2</div>
-                <div class="step-body">
-                  <div class="step-title">Refine the document</div>
-                  <div class="step-desc">In the same task, paste this final prompt:</div>
+                  <div class="step-desc">Copy and paste as a follow-up:</div>
                   <div class="step-prompt"><pre>Revise FRS401_Process_Trace.md for the Wabtec walkthrough. Preserve the source citations and the verified CREATE path. Align the sequence diagram with the F10 validation and dispatch order.
 
 Keep PAGENT’s verified 10-character length and mark AGNTNM’s length and truncation behavior as unverified. Remove the total dispatch-path count and the dead-code conclusion about FRS401B.
 
 Return the revised Markdown in chat.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="info-box">Bob should return the same document with the source citations kept, the diagram aligned with the F10 handling that comes before <code>@ERRCK</code>, <code>PAGENT</code> at 10 characters, and <code>AGNTNM</code> marked as unverified. The total dispatch-path count and the dead-code conclusion about <code>FRS401B</code> should be gone.</div>
                   <div class="info-box">If your document has no dispatch-path count or <code>FRS401B</code> conclusion, there is nothing to remove.</div>
                 </div>
               </div>
@@ -180,7 +139,7 @@ Return the revised Markdown in chat.</pre><button class="copy-btn" aria-label="C
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">In this lab Bob rebuilt the execution path, the parameters passed, the business rules and the files touched for one process, starting from a single program. It produced a reusable, cited trace document, and you refined it by checking it against the source. All of this was read-only, so nothing in your library changed.</p>
+            <p class="uc-desc">In this lab you used Bob to understand one program, find its caller, trace the execution path and generate a reusable Markdown document with a sequence diagram and source references. You then refined the document by fixing anything that was unverified. The whole lab was read-only, so nothing in your library changed.</p>
           </div></div>
         </div>
 

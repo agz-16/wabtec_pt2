@@ -8,7 +8,7 @@
     <div class="card-text">
       <div class="card-label">Overview</div>
       <div class="card-title">About the Labs</div>
-      <div class="card-desc">There are four main labs below, each with a different purpose. Together they take you from understanding an application to modernizing it.</div>
+      <div class="card-desc">There are six labs below, each with a different purpose. Together they take you from reading legacy documents, to understanding and supporting an application, to planning a change, checking its impact, and testing the code.</div>
       <div class="card-meta">
         <span class="card-tag">Read first</span>
       </div>
@@ -21,19 +21,19 @@
   <div class="card-detail">
     <div class="card-detail-inner">
 
-      <div class="detail-intro">Here is what each main lab covers and why it matters. You will work through them in order, and each one builds on the one before it.</div>
+      <div class="detail-intro">Here is what each lab covers and why it matters. You will work through them in order. Labs 4 and 5 build on each other, so do them together and in the same Bob chat.</div>
 
 
       <div class="use-cases">
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">Lab 1 — Ask Bob About Your System (~10 min)</div>
+            <div class="uc-title">Lab 1 — Legacy Knowledge Ingestion and Organization (~10 min)</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">You ask Bob three plain-English questions about your live IBM i. They cover which active jobs use the most CPU, what the top job is doing, and which programs in your library haven't been used recently. You don't need to know any system commands.</p>
-            <div class="info-box">💡 <strong>Why it matters:</strong> Anyone on the team can get clear answers about the system without knowing the underlying commands.</div>
+            <p class="uc-desc">You attach an industry document, AAR Circular OT-18, to Bob and ask for a quick reference with the purpose, systems and business rules, each with a rule number and PDF page. Then you ask Bob to turn the Umler submission rules into Given/When/Then acceptance criteria and check its answers against the PDF.</p>
+            <div class="info-box">💡 <strong>Why it matters:</strong> Knowledge about legacy processes is often buried in long documents. Bob can turn one into a cited reference in minutes, and you can still check every answer against the source.</div>
           </div></div>
         </div>
 
@@ -43,30 +43,52 @@
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">You open the <code>FRS401</code> program and ask Bob to explain it. Then you have Bob trace how an agent picked on the Flight400 logon screen ends up on a new reservation, from the caller through <code>FRS401</code> and on to the CREATE branch. Bob produces a cited trace document with a sequence diagram, and you check it against the source and refine it. Everything is read-only.</p>
-            <div class="info-box">💡 <strong>Why it matters:</strong> Knowing how one program fits into a business process normally means reading many members by hand. Bob rebuilds the path, business rules and files touched in minutes, and you can check every claim against the source.</div>
+            <p class="uc-desc">You use Bob to trace how an agent selected on the Flight400 logon screen is associated with a new reservation. You start from one program, <code>FRS401</code>, find its caller and execution path, and generate a reusable Markdown document with source references. The whole lab is read-only.</p>
+            <div class="info-box">💡 <strong>Why it matters:</strong> Bob can follow a process across several programs and write it up with source references, so you can check every step.</div>
           </div></div>
         </div>
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">Lab 3 — Program-Level Explanation &amp; Modernization (~15 min)</div>
+            <div class="uc-title">Lab 3 — Production Support and Impact Analysis (~20 min)</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">You open FRS409, a 30-year-old OPM RPG program, and ask Bob to explain what it does. Then you run Bob's RPG Modernization workflow to convert it to modern free-format ILE RPG. Bob compiles the result on your IBM i, and you review the modernization summary. The modernized source ends up in <code>FLGHT4nn/QRPGLESRC/FRS409.RPGLE</code>.</p>
-            <div class="info-box">💡 <strong>Why it matters:</strong> Most IBM i shops have older programs that only a few people still understand. This lab shows how to make that code readable and maintainable.</div>
+            <p class="uc-desc">You start from a symptom instead of the code. In <code>FRS021</code>, you ask Bob why <code>CRTBNDRPG</code> fails during file declaration binding, and why the airline lookup fails to match records. Bob traces the likely path, the affected programs and the dependencies, and writes an investigation report for each. You do not change any code.</p>
+            <div class="info-box">💡 <strong>Why it matters:</strong> When production breaks, the first job is working out where to look. Bob hands you a ranked list of likely causes and next checks.</div>
           </div></div>
         </div>
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">Lab 4 — Generate a React Carbon App from a Green Screen (~30 min)</div>
+            <div class="uc-title">Lab 4 — Field Expansion: Plan Total Flight Hours (~20 min)</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">You open the 5250 green screen in Bob's built-in terminal and take a screenshot of it. You create a helper skill so Bob knows how to run React and Vite on IBM i PASE. Then Bob generates a modern React app styled with IBM Carbon from the screenshot. You forward a port and open the running app in your browser.</p>
-            <div class="info-box">💡 <strong>Why it matters:</strong> It shows how to give an existing application a modern face without rewriting the business logic.</div>
+            <p class="uc-desc">You ask Bob to preview the Flight Maintenance display file, then to plan a new field, <em>Total Flight Hours</em>, from the physical file all the way to the 5250 screen. You review and accept the plan. This lab is planning only, and nothing in your library is changed.</p>
+            <div class="info-box">💡 <strong>Why it matters:</strong> Before anyone touches the code, Bob can show exactly which objects a new field would change and in what order.</div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">Lab 5 — Impact Analysis: What Else Does the Change Touch? (~25 min)</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">You continue from Lab 4. You scan your library with Understand, then ask Bob to find every program, file and screen the planned change would touch. Bob gives each a verdict with evidence and writes an impact analysis report. This lab is read-only.</p>
+            <div class="info-box">💡 <strong>Why it matters:</strong> Before a change is made, you need to know what else depends on the objects being changed. Bob also hands you a build order and a test checklist.</div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">Lab 6 — RPGUnit Test Planning &amp; Implementation (~20 min)</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">You install RPGUnit, add a small <code>CUSTCHK</code> SQLRPGLE module, and run Bob’s two RPGUnit workflows. The first writes a test plan you review. The second writes the test suites, runs them on your IBM i, and fixes problems until the tests pass.</p>
+            <div class="info-box">💡 <strong>Why it matters:</strong> Bob plans, writes and runs the RPGUnit tests for you. You review the plan instead of writing test boilerplate by hand.</div>
           </div></div>
         </div>
 

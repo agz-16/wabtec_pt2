@@ -1,18 +1,25 @@
 <div class="bubble-card track-4" id="card-4">
   <div class="card-summary">
-    <div class="card-icon" aria-label="Database optimization">
+    <div class="card-icon" aria-label="Impact analysis">
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--c4)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
       </svg>
     </div>
     <div class="card-text">
-      <div class="card-label">Lab 6</div>
-      <div class="card-title">Database Optimization</div>
-      <div class="card-desc">Review a complex SQL query written by a junior developer, validate and correct it with Bob, analyze performance bottlenecks, and apply the Index Advisor workflow to improve query efficiency.</div>
+      <div class="card-label">Lab 5</div>
+      <div class="card-title">Impact Analysis: What Else Does the Change Touch?</div>
+      <div class="card-desc">
+        Continue from Lab 4. Bob scans your application, finds every program, file and screen the planned Total Flight Hours change would touch, and writes an impact analysis report.
+        <p class="mt-s"><strong>What you’ll do:</strong></p>
+        <p class="mt-xs"><strong>1. Scan your library.</strong> Add your library to Understand as an application and scan it.</p>
+        <p class="mt-xs"><strong>2. Run the impact analysis.</strong> Ask Bob to give every affected object a verdict with evidence and write the report.</p>
+        <p class="mt-xs"><strong>3. Review the report.</strong> Check what a good report contains and what the analysis cannot see.</p>
+        <p class="mt-s"><strong>Why it matters:</strong> Before a change is made, you need to know what else depends on the objects being changed. Bob can find those dependencies, say how sure it is of each one, and hand you a build order and test checklist. Nothing in your library is modified.</p>
+      </div>
       <div class="card-meta">
-        <span class="card-tag">~15 min</span>
-        <span class="mode-pill mode-pill--database">IBM i Database mode</span>
-        <span class="card-tag">Index Advisor workflow</span>
+        <span class="card-tag">~25 min</span>
+        <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
+        <span class="card-tag">Read-only</span>
       </div>
     </div>
     <div class="card-chevron" aria-hidden="true">
@@ -22,188 +29,170 @@
 
   <div class="card-detail">
     <div class="card-detail-inner">
-      <div class="detail-intro">Use Bob's IBM i Database mode to review, correct, and optimize a Db2 for i SQL query — without needing deep expertise in query optimization, Visual Explain, or Index Advisor internals.</div>
+      <div class="detail-intro">The Lab 4 plan names the four objects that will change. Before anyone changes them, you need to know what <em>else</em> depends on them. In this lab Bob finds every program, file, and screen that references those objects, gives each a verdict, and writes the findings and the evidence to a report. Bob only reads and searches. It does not modify or compile anything. The report is the deliverable.
+        <div class="info-box mt-m"><strong>This lab continues Lab 4.</strong> Use the same library, <code>FLGHT4nn</code>, and ideally the same Bob chat, so Bob still has the plan you accepted at the end of Lab 4. That plan is saved at <code>/home/ITZUSER/FLGHT4nn/plans/FLHRS-plan.md</code>. If the file is missing, ask Bob to save the Lab 4 plan to that path before you continue.</div>
+        <div class="warn-box mt-m">⚠️ <strong>This lab is read-only.</strong> Bob does not edit source, compile, or change any object in your library. The only file Bob creates is the impact analysis report.</div>
+        <div class="info-box mt-m"><strong>Before you begin:</strong> In the Bob chat panel, verify that you are in <strong>IBM i Developer</strong> mode, set scope to <strong>Library List (QSYS)</strong>, and confirm <code>FLGHT4nn</code> is on the library list. If Bob works on local laptop files instead, click <strong>+</strong> above the chat, select <strong>New Task in Library List</strong> with your library listed, and check that the scope shows Library List.</div>
+      </div>
 
       <div class="use-cases">
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">6.1 — Switch to IBM i Database Mode</div>
-            <span class="mode-pill mode-pill--database">IBM i Database mode</span>
+            <div class="uc-title">5.1 — Scan Your Library in Understand</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">Bob uses the <strong>Understand</strong> component to see which objects depend on each other. Understand reads a <em>scan</em> of your library, so the scan must be of <code>FLGHT4nn</code> itself. A scan of a different library, such as the master copy, gives results for the wrong objects.</p>
             <div class="mode-steps">
               <div class="mode-step">
                 <div class="step-num">1</div>
                 <div class="step-body">
-                  <div class="step-desc">In the Bob chat panel, use the mode selector to switch to <strong>IBM i Database</strong> mode.</div>
-                </div>
-              </div>
-            </div>
-          </div></div>
-        </div>
-
-        <div class="use-case">
-          <div class="use-case-header">
-            <div class="uc-title">6.2 — Review the Query with Bob</div>
-            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
-          </div>
-          <div class="uc-body"><div class="uc-body-inner">
-            <div class="mode-steps">
-              <div class="mode-step">
-                <div class="step-num">1</div>
-                <div class="step-body">
-                  <div class="step-desc">Type <code>/review_SQL</code> first so it is highlighted in the Bob chat, then paste the query below.</div>
+                  <div class="step-title">Open the Understand Dashboard</div>
+                  <div class="step-desc">In Bob, look at the <strong>Activity Bar</strong>, the vertical strip of icons at the far left edge of the window, and click the <strong>Understand</strong> icon. If you do not see the icon, open the command palette with <strong>Cmd+Shift+P</strong> (Mac) or <strong>Ctrl+Shift+P</strong> (Windows), type <strong>get started with understand</strong>, and select <strong>IBM Bob Premium Package for i: Get Started with Understand</strong>. The dashboard opens in the main editor area.</div>
                   <div class="step-screenshot">
-                    <img src="img/review-sql.png" alt="/review_SQL command typed in Bob chat"/>
-                    <div class="step-screenshot-caption">Type /review_SQL in the Bob chat to trigger the SQL review slash command</div>
+                    <img src="img/lab5-understand-icon.png" alt="Understand icon in the Bob Activity Bar"/>
+                    <div class="step-screenshot-caption">Click the <strong>Understand</strong> icon in the Activity Bar</div>
                   </div>
-                  <div class="step-prompt"><pre>SELECT
-    f.FLIGH00001                                    AS FLIGHT_NUMBER,
-    f.DEPARTURE                                     AS FROM_CITY,
-    f.ARRIVAL                                       AS TO_CITY,
-    f.AIRLINES                                      AS AIRLINE,
-    f.DAY_O00001                                    AS DAY_OF_WEEK,
-    f.DEPAR00002                                    AS DEPARTURE_TIME,
-    f.ARRIV00002                                    AS ARRIVAL_TIME,
-    f.MILEAGE,
-    f.TICKE00001                                    AS TICKET_PRICE,
-    f.SEATS00001                                    AS SEATS_AVAILABLE,
-    ag.AGENT_NAME,
-    COUNT(DISTINCT o.CUSTO00001)                    AS UNIQUE_CUSTOMERS,
-    SUM(o.TICKE00001)                               AS TOTAL_TICKETS_SOLD,
-    SUM(CASE WHEN o.CLASS = 'F' THEN o.TICKE00001 ELSE 0 END) AS FIRST_CLASS_TICKETS,
-    SUM(CASE WHEN o.CLASS = 'B' THEN o.TICKE00001 ELSE 0 END) AS BUSINESS_TICKETS,
-    SUM(CASE WHEN o.CLASS = 'E' THEN o.TICKE00001 ELSE 0 END) AS ECONOMY_TICKETS,
-    MIN(o.DEPAR00001)                               AS EARLIEST_BOOKING_DATE,
-    MAX(o.DEPAR00001)                               AS LATEST_BOOKING_DATE
-FROM FLGHT4nn/FLIGHTS       f
-JOIN FLGHT4nn/ORDERS        o  ON o.FLIGH00001  = f.FLIGH00001
-JOIN FLGHT4nn/AGENTS        ag ON ag.AGENT_NO   = o.AGENT_NO
-LEFT JOIN FLGHT4nn/CUSTOMERS c  ON c.CUSTO00001  = o.CUSTO00001
-WHERE o.DEPAR00001 >= TIMESTAMP('2004-02-08-00.00.00')
-  AND o.DEPAR00001 &lt;  TIMESTAMP('2004-02-11-00.00.00')
-GROUP BY
-    f.FLIGH00001, f.DEPARTURE, f.ARRIVAL, f.AIRLINES,
-    f.DAY_O00001, f.DEPAR00002, f.ARRIV00002,
-    f.MILEAGE, f.TICKE00001, f.SEATS00001, ag.AGENT_NAME
-ORDER BY
-    o.DEPAR00001,
-    f.FLIGH00001
-FETCH FIRST 100 ROWS ONLY;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="info-box">💡 <strong>Intentional issue to spot:</strong> <code>o.DEPAR00001</code> appears in the <code>ORDER BY</code> but not in the <code>GROUP BY</code> clause — logically incorrect on strict SQL engines. Bob's <code>/review_SQL</code> should flag this along with any other issues.</div>
-                  <div class="step-desc">Bob may inspect the connected IBM i catalog to verify names and data types. Exact results may vary, but expect findings such as:</div>
-                  <ul class="findings-list">
-                    <li class="finding-error">❌ <code>ORDER BY o.DEPAR00001</code> uses a non-grouped, non-aggregated column and may cause SQL0122. Bob may replace it with <code>MIN(o.DEPAR00001)</code>.</li>
-                    <li class="finding-warn">⚠️ The <code>LEFT JOIN</code> to <code>CUSTOMERS</code> is unused and can be removed.</li>
-                    <li class="finding-warn">⚠️ <code>o.DEPAR00001</code> is <code>DEPARTURE_DATE</code>, so the booking-date aliases are misleading.</li>
-                    <li class="finding-warn">⚠️ <code>TICKET_PRICE</code> is stored as <code>VARCHAR(22)</code>, which requires validation before numeric calculations.</li>
-                    <li class="finding-ok">✅ The <code>CASE</code>-based class breakdown is a clear, set-based approach.</li>
-                    <li class="finding-ok">✅ <code>FETCH FIRST 100 ROWS ONLY</code> is a useful testing safeguard.</li>
-                    <li class="finding-tip">💡 Bob may recommend using descriptive SQL column names instead of generated IBM i system names.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div></div>
-        </div>
-
-        <div class="use-case">
-          <div class="use-case-header">
-            <div class="uc-title">6.3 — (Optional) Explain the Performance Characteristics</div>
-            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
-          </div>
-          <div class="uc-body"><div class="uc-body-inner">
-            <div class="mode-steps">
-              <div class="mode-step">
-                <div class="step-num">1</div>
-                <div class="step-body">
-                  <div class="step-prompt"><pre>Is any table a performance bottleneck and why?</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-desc">Bob should identify that:</div>
-                  <ul class="findings-list">
-                    <li class="finding-ok">✅ <code>ORDERS</code> is the largest table involved in the query.</li>
-                    <li class="finding-ok">✅ The query filters on <code>DEPARTURE_DATE</code>.</li>
-                    <li class="finding-ok">✅ Only a small fraction of rows qualify for the selected date range.</li>
-                    <li class="finding-tip">💡 The date-range predicate is highly selective and a strong candidate for index optimization.</li>
-                  </ul>
-                  <div class="info-box">💡 This step is informational and may vary slightly depending on the optimizer and statistics available in your environment.</div>
-                </div>
-              </div>
-            </div>
-          </div></div>
-        </div>
-
-        <div class="use-case">
-          <div class="use-case-header">
-            <div class="uc-title">6.4 — Run the Index Advisor Workflow</div>
-            <span class="mode-pill mode-pill--database">IBM i Database mode</span>
-            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
-          </div>
-          <div class="uc-body"><div class="uc-body-inner">
-            <div class="mode-steps">
-              <div class="mode-step">
-                <div class="step-num">1</div>
-                <div class="step-body">
-                  <div class="step-desc">Still in IBM i Database mode, click the <strong>workflow icon</strong> at the top of the Bob panel. When the workflow options appear, select <strong>Library List</strong> as the scope first, then choose <strong>SQL Index Strategy Advisor</strong>. When prompted, use these settings:</div>
                   <div class="step-screenshot">
-                    <img src="img/workflows-icon.png" alt="Workflows icon in Bob IDE"/>
-                    <div class="step-screenshot-caption">Click the workflows icon at the top of the Bob panel</div>
+                    <img src="img/lab5-understand-command-palette.png" alt="Command palette showing the Get Started with Understand option"/>
+                    <div class="step-screenshot-caption">Or type "get started with understand" in the command palette and select the IBM Bob Premium Package for i option</div>
                   </div>
-                  <table class="data-table">
-                    <thead><tr><th>Setting</th><th>Value</th></tr></thead>
-                    <tbody>
-                      <tr><td>Data Source</td><td>Capture New Performance Data</td></tr>
-                      <tr><td>Capture Method</td><td><code>DUMP_PLAN_CACHE_TOPN</code></td></tr>
-                      <tr><td>Output Library</td><td><code>FLGHT4nn</code></td></tr>
-                      <tr><td>Output Object Name</td><td><code>FLGHT4nnP</code> (short, unique to your number)</td></tr>
-                      <tr><td>Top N Queries</td><td>20</td></tr>
-                      <tr><td>Top N Category</td><td>Runtime</td></tr>
-                    </tbody>
-                  </table>
-                  <div class="warn-box">⚠️ <strong>Only create indexes in your assigned schema.</strong> Bob may discover similar recommendations across multiple FLGHT4nn schemas — only apply the index for your own. When Bob gives the suggested indexes, ask:<br><br><em>"Apply the highest-priority index only for FLGHT4nn"</em></div>
                 </div>
               </div>
               <div class="mode-step">
                 <div class="step-num">2</div>
                 <div class="step-body">
-                  <div class="step-desc">The workflow may:</div>
-                  <ul class="findings-list">
-                    <li class="finding-ok">✅ Capture and analyze SQL performance data.</li>
-                    <li class="finding-ok">✅ Examine plan cache information.</li>
-                    <li class="finding-ok">✅ Review Index Advisor recommendations.</li>
-                    <li class="finding-ok">✅ Examine any temporary index activity (MTIs).</li>
-                    <li class="finding-ok">✅ Identify candidate permanent indexes.</li>
-                    <li class="finding-ok">✅ Generate <code>CREATE INDEX</code> statements.</li>
-                    <li class="finding-ok">✅ Explain the expected performance benefit of each index.</li>
-                  </ul>
-                  <div class="step-desc"><strong>Expected outcome</strong> — recommendations may vary slightly depending on optimizer behavior, existing plan cache contents, and system state. Most attendees should receive recommendations similar to:</div>
-                  <div class="step-prompt"><pre>CREATE INDEX FLGHT4nn.ORDERS_IDX_DEPDT_FLT
-    ON FLGHT4nn.ORDERS (
-        DEPARTURE_DATE,
-        FLIGHT_NUMBER
-    );</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-desc">or:</div>
-                  <div class="step-prompt"><pre>CREATE INDEX FLGHT4nn.ORDERS_IDX_AGT_DEP
-    ON FLGHT4nn.ORDERS (
-        AGENT_NO,
-        DEPARTURE_DATE
-    );</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-desc">For this lab, review and create the highest-priority recommendation for your assigned schema — typically the index starting with <code>(DEPARTURE_DATE, FLIGHT_NUMBER)</code>. This index directly supports the query's selective date-range predicate and is generally the most impactful recommendation.</div>
+                  <div class="step-title">Open the Applications tab</div>
+                  <div class="step-desc">In the dashboard, click the <strong>Applications</strong> tab.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">Add your library as an application</div>
+                  <div class="step-desc">If an application named <code>FLGHT4nn</code> is already listed and shows <strong>SCANNED</strong>, go to step 5.2. Otherwise, click <strong>+ Add application</strong>, set the application name to <code>FLGHT4nn</code>, select the library <code>FLGHT4nn</code>, click <strong>+ Add</strong>, and then click <strong>Add application</strong>.</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab5-add-application.png" alt="Click the Applications tab, then Add application, in the Understand Dashboard"/>
+                    <div class="step-screenshot-caption">Click the <strong>Applications</strong> tab, then <strong>Add application</strong>, if you do not see it</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">Scan</div>
+                  <div class="step-desc">Click <strong>Scan</strong> on your application card. The scan takes about 30–60 seconds. Wait until the status shows <strong>SCANNED</strong> and the last scan time is current.</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab5-scan.png" alt="Scan button for the new application in Understand"/>
+                    <div class="step-screenshot-caption">Click <strong>Scan</strong> on your application card</div>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="info-box">✅ <strong>You've reviewed, corrected, analyzed, and optimized a Db2 for i SQL statement</strong> using Bob's guided Index Advisor workflow — without needing deep expertise in query optimization, Visual Explain, or Index Advisor internals.</div>
+            <div class="info-box mt-l">💡 If you cannot install the Understand component, enter <code>UNDERLIB</code> in the <strong>Change Install Library</strong> option.</div>
+            <div class="info-box mt-m">💡 Understand shows the library as it was at the last scan. If you change anything in <code>FLGHT4nn</code>, scan it again before you rely on the results.</div>
           </div></div>
         </div>
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">Lab 6 Wrap-Up</div>
+            <div class="uc-title">5.2 — Enable Permissions for This Task</div>
+            <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">In this lab you reviewed, corrected, and optimized a Db2 for i SQL query using Bob's IBM i Database mode and the guided Index Advisor workflow — identifying a grouping error, removing an unused join, and creating a targeted index to improve query performance.</p>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-desc">In the Bob chat, click <strong>Permissions</strong> at the bottom of the panel and enable both <strong>Documentation</strong> and <strong>Understand</strong> for this task.</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab5-enable-permissions.png" alt="Enable Documentation and Understand permissions in the Bob chat"/>
+                    <div class="step-screenshot-caption">Enable <strong>Documentation</strong> and <strong>Understand</strong> in the Permissions menu</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">5.3 — Run the Impact Analysis</div>
+            <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="info-box mb-l"><strong>Stay in IBM i Developer mode, in the same chat as Lab 4</strong> so Bob has the accepted plan in context. Confirm the chat scope is <strong>Library List (QSYS)</strong>. If it is not, start a new task in Library List and tell Bob the plan is saved in <code>/home/ITZUSER/FLGHT4nn/plans/FLHRS-plan.md</code>.</div>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-desc">Paste this prompt into the Bob chat:</div>
+                  <div class="step-prompt"><pre>Using the plan we just accepted (saved in /home/ITZUSER/FLGHT4nn/plans/FLHRS-plan.md), perform an impact analysis for adding FLHRS to FLIGHTS, FHRS to FLIGHTSZ, and SFLHRS to FRS021DF in FLGHT4nn. We are NOT implementing anything. This is read-only: do not modify, save, or compile anything in any library. The only file you may create is the report.
+
+Before you start, check that an Understand application contains FLGHT4nn and shows SCANNED. If it does not, stop and tell me instead of using another library's scan.
+
+1. Use the Understand dependency data for FLGHT4nn to find every object that depends on FLIGHTS, FLIGHTSZ, or FRS021DF. Then search the source in FLGHT4nn (QRPGSRC, QDDSSRCF, QDDSSRCD, QCLSRC and any other source file) for references that the scan cannot show. Search one source file at a time rather than all source files in one call. Include other logical files and views built over FLIGHTS, SQL that selects from them, and CL programs that call the affected programs.
+2. For each compiled program, check which source file and member built it (QSYS2.OBJECT_STATISTICS), and list any program whose compiled object does not match the source you read.
+3. For each affected object, record: object name, type, library, source member, how it references the file (externally described, program-described, SQL, CL), and which of these verdicts applies:
+   - Must change: the plan already covers it (FLIGHTS, FLIGHTSZ, FRS021DF, FRS021).
+   - Recompile only: no source change, but it must be recompiled because the file's record format level changes (level check).
+   - Review: a source change may be needed, for example a program-described read of FLIGHTSZ that hardcodes the 233-byte record length, or an output that lists every column.
+   - Unaffected: references the file but is not affected.
+   Give the evidence for each verdict, and say whether it came from Understand dependency data for FLGHT4nn or from a source line in FLGHT4nn.
+4. Call out data risks: how existing FLIGHTS records will be populated for the new FLHRS field, and any dependency on record length or field position.
+5. Recommend a build and recompile order, and a test checklist for the screens and programs that are affected.
+
+Write the report as Markdown to /home/ITZUSER/FLGHT4nn/docs/impact-analysis/FLHRS-impact-analysis.md with these sections: Summary, Change Scope, Affected Objects (table with columns Object | Type | Library | Verdict | Reason | Evidence), Counts per Verdict, Data Risks, Recommended Build Order, Test Checklist, Blind Spots (what an object scan cannot see, and any source/object mismatches), and Open Questions. Create the directory and file with a shell command if the edit tools cannot write to the IFS path. Do not ask me questions; if something is unclear, make a reasonable assumption and list it under Open Questions. Then show me the Summary and the Affected Objects table in the chat.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="info-box">Bob may pause and ask for approval to read files or write the report. Click <strong>Approve</strong> each time to continue.</div>
+                  <div class="info-box">💡 If Bob asks what the report should contain, or shows you a menu of options, choose <strong>A different task, which I will describe next</strong> and paste the prompt again. Always send the task in the same message as the file path.</div>
+                  <div class="info-box">💡 If a search fails with a connection error, ask Bob to search one source file at a time. This is usually caused by server load and does not mean the analysis has failed.</div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">5.4 — Review the Report</div>
+            <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">When Bob finishes, open the report at <code>/home/ITZUSER/FLGHT4nn/docs/impact-analysis/FLHRS-impact-analysis.md</code>. A good report will:</p>
+            <ul class="detail-list">
+              <li>Confirm the four planned objects as <strong>Must change</strong>.</li>
+              <li>List every other program that opens <code>FLIGHTS</code> or <code>FLIGHTSZ</code> as <strong>Recompile only</strong> or <strong>Review</strong> follow-up work. In the FLIGHT400 sample application, programs such as <code>FRS003</code>, <code>FRS413</code>, and <code>BFLGHT</code> are the kind of candidates to expect.</li>
+              <li>Give the evidence for each verdict, and say whether it came from Understand or from source.</li>
+              <li>Explain what happens to existing flight records when the new field is added.</li>
+              <li>End with a build order (<code>CHGPF FLIGHTS</code>, <code>CRTLF FLIGHTSZ</code>, <code>CRTDSPF FRS021DF</code>, <code>CRTRPGPGM FRS021</code>, followed by the follow-up recompiles), a test checklist, and a <strong>Blind Spots</strong> section.</li>
+            </ul>
+            <div class="info-box mt-m">Other programs being affected is expected. Record them as follow-up work. Do not update or compile them in this lab.</div>
+            <div class="info-box mt-m">💡 If the report misses something you expect, ask Bob a follow-up in the same chat, for example: <em>"Which programs read FLIGHTSZ with a program-described record length? Show the file specs."</em> Then ask Bob to update the report.</div>
+
+            <p class="uc-desc mt-l"><strong>What the analysis cannot see.</strong> Use the report as a starting point and have someone who knows the application review it. Keep these limits in mind:</p>
+            <ul class="detail-list">
+              <li>Understand reads compiled objects, not source, so what it reports may differ from the source Bob reads. The source/object check in the prompt flags the programs where this happens.</li>
+              <li>Understand does not see dynamic calls or dynamic SQL table references.</li>
+              <li>Understand records objects and their relationships, not individual fields. To find who uses one field, Bob has to read source.</li>
+              <li>Callers outside the IBM i, such as external feeds, are not visible to either method.</li>
+              <li>What happens when a program-described file's hand-coded record length differs from the file is not covered by the documentation. Treat those programs as <strong>Review</strong> and test them.</li>
+              <li>Scan data is kept in a private library. Restrict access to it, especially on a customer system, because it can expose information about objects other users have no direct authority to.</li>
+            </ul>
+            <div class="info-box mt-l">✅ <strong>You've gone from a business request to a plan and a written impact analysis</strong> without changing a single line of source. Nothing was implemented. The report is your final output, ready to hand to the team that will implement and test the change.</div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">Lab 5 Wrap-Up</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">In this lab you scanned your library in Understand and had Bob find every program, file, and screen that the planned Total Flight Hours change would touch. Each one got a verdict with evidence, and Bob stated what the scan cannot see. Nothing was implemented: no source was edited and no object was compiled. The impact analysis report is the final output of Labs 4 and 5, and it gives your team the scope, risk, build order, and test checklist before any code is changed.</p>
           </div></div>
         </div>
 

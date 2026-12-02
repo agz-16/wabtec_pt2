@@ -6,9 +6,17 @@
       </svg>
     </div>
     <div class="card-text">
-      <div class="card-label">Lab 7</div>
+      <div class="card-label">Lab 6</div>
       <div class="card-title">RPGUnit Test Planning &amp; Implementation</div>
-      <div class="card-desc">Use Bob's guided RPGUnit workflows to build a structured test plan for an IBM i program, then implement and run the test suites — without writing test boilerplate by hand.</div>
+      <div class="card-desc">
+        Use Bob’s guided RPGUnit workflows to build a structured test plan for an IBM i program, then implement and run the test suites — without writing test boilerplate by hand.
+        <p class="mt-s"><strong>What you’ll do:</strong></p>
+        <p class="mt-xs"><strong>1. Install RPGUnit.</strong> Check the IBM i Testing extension, install RPGUnit to your IBM i and update your library list.</p>
+        <p class="mt-xs"><strong>2. Create the CUSTCHK source member.</strong> Add a small SQLRPGLE module with one exported procedure.</p>
+        <p class="mt-xs"><strong>3. Create the test plan.</strong> Run the RPGUnit Test Plan Creation workflow and review the plan Bob writes.</p>
+        <p class="mt-xs"><strong>4. Implement and run the tests.</strong> Run the RPGUnit Test Suite Implementation workflow and review the results.</p>
+        <p class="mt-s"><strong>Why it matters:</strong> Bob plans, writes and runs the RPGUnit tests for you. You review the plan instead of writing test boilerplate by hand.</p>
+      </div>
       <div class="card-meta">
         <span class="card-tag">~20 min</span>
         <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
@@ -33,7 +41,7 @@
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">7.1 — Prerequisites — Install RPGUnit</div>
+            <div class="uc-title">6.1 — Prerequisites — Install RPGUnit</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
@@ -42,29 +50,35 @@
                 <div class="step-num">1</div>
                 <div class="step-body">
                   <div class="step-title">Verify the IBM i Testing extension</div>
-                  <div class="step-desc">The <strong>IBM i Testing</strong> extension is included in the <strong>IBM Bob Premium Package for i</strong> installed during Setup. Open the Extensions panel (<code>Cmd+Shift+X</code> / <code>Ctrl+Shift+X</code>), search for <strong>"IBM i Testing"</strong>, and confirm it shows as <em>Installed</em>. If it is not installed, click <strong>Install</strong> now.</div>
+                  <div class="step-desc"><strong>Why:</strong> RPGUnit is the IBM i unit-testing framework. The <strong>IBM i Testing</strong> extension is what lets VS Code/Bob discover, run, and display RPGUnit tests, so it must be present before anything else in this lab will work.</div>
+                  <div class="step-desc">The extension is included in the <strong>IBM Bob Premium Package for i</strong> installed during Setup. Open the Extensions panel (<code>Cmd+Shift+X</code> / <code>Ctrl+Shift+X</code>), search for <strong>“IBM i Testing”</strong>, and confirm it shows as <em>Installed</em>. If it is not installed, click <strong>Install</strong> now.</div>
                 </div>
               </div>
               <div class="mode-step">
                 <div class="step-num">2</div>
                 <div class="step-body">
                   <div class="step-title">Install RPGUnit to IBM i</div>
-                  <div class="step-desc">Ensure you are still connected to your IBM i. In the IBM i panel, right-click your connection (named whatever you chose during Environment Setup — e.g. <strong>FA-Bobathon-2</strong>) and open its settings. Navigate to the <strong>Components</strong> tab → <strong>Add Component</strong> → select <strong>RPGUnit</strong> → <strong>Install</strong>.</div>
+                  <div class="step-desc"><strong>Why:</strong> The extension only provides the VS Code side. The RPGUnit framework itself (the <code>RPGUNIT</code> library of programs and commands) has to be installed on your IBM i so that test suites can be compiled and run there. Installing it from the connection settings does this for you.</div>
+                  <div class="step-desc">Make sure you are still connected to your IBM i.</div>
+                  <div class="step-desc"><ol class="detail-list"><li><strong>Hover</strong> over your IBM i connection name in the status bar at the bottom of the screen (named whatever you chose during Environment Setup — e.g. <strong>FA-Bobathon-2</strong>). A menu will appear. <strong>Do not right-click it.</strong></li><li>From that menu, choose <strong>Settings</strong>.</li></ol></div>
                   <div class="step-screenshot">
-                    <img src="img/components-1.png" alt="Code for IBM i connection settings gear icon"/>
-                    <div class="step-screenshot-caption">Open connection settings with the gear icon at the bottom of the screen</div>
+                    <img src="img/components-1.png" alt="Hover over the connection name in the bottom status bar"/>
+                    <div class="step-screenshot-caption">Hover over your connection name at the bottom of the screen to open its menu, then choose Settings.</div>
                   </div>
+                  <div class="step-desc"><ol class="detail-list" start="3"><li>In the settings page that opens, click the <strong>Components</strong> tab.</li></ol></div>
                   <div class="step-screenshot">
-                    <img src="img/components-2.png" alt="Components tab in Code for IBM i connection settings"/>
-                    <div class="step-screenshot-caption">Navigate to the Components tab</div>
+                    <img src="img/components-2.png" alt="Connection settings page with the Components tab indicated"/>
+                    <div class="step-screenshot-caption">Select the Components tab at the top of the settings page.</div>
                   </div>
+                  <div class="step-desc"><ol class="detail-list" start="4"><li>Under <strong>IBM i Testing</strong>, look for <strong>RPGUnit</strong> — it will show as <em>NotInstalled</em>. Click <strong>Install component</strong>.</li></ol></div>
                   <div class="step-screenshot">
-                    <img src="img/components-3.png" alt="Add Component option in the Components tab"/>
-                    <div class="step-screenshot-caption">Click Add Component and select RPGUnit</div>
+                    <img src="img/components-3.png" alt="Components tab showing RPGUnit as NotInstalled and the Install component button"/>
+                    <div class="step-screenshot-caption">RPGUnit is listed under IBM i Testing. Click Install component.</div>
                   </div>
+                  <div class="step-desc"><ol class="detail-list" start="5"><li>Check <strong>RPGUnit</strong> in the list and click <strong>OK</strong>.</li></ol></div>
                   <div class="step-screenshot">
-                    <img src="img/components-4.png" alt="RPGUnit installation confirmation"/>
-                    <div class="step-screenshot-caption">Click Install to install RPGUnit to your IBM i</div>
+                    <img src="img/components-4.png" alt="Install component dialog with RPGUnit selected"/>
+                    <div class="step-screenshot-caption">Select RPGUnit and click OK to install it to your IBM i.</div>
                   </div>
                 </div>
               </div>
@@ -72,10 +86,11 @@
                 <div class="step-num">3</div>
                 <div class="step-body">
                   <div class="step-title">Update your library list</div>
+                  <div class="step-desc"><strong>Why:</strong> IBM i finds programs and commands through the library list. <code>RPGUNIT</code> must be on it so test suites can be compiled and run, and <code>QDEVTOOLS</code> is needed for code coverage reporting. Without them, the workflows’ environment validation will fail later.</div>
                   <div class="step-desc">Add <code>RPGUNIT</code> and <code>QDEVTOOLS</code> to your User Library List the same way you added your own library during Environment Setup — navigate to the <strong>User Library List</strong> section in the Code for IBM i extension, click the <strong>+</strong> icon, type the library name, and press <strong>Enter</strong>. Your list should include <code>FLGHT4nn</code>, <code>RPGUNIT</code>, and <code>QDEVTOOLS</code>.</div>
                   <div class="step-screenshot">
-                    <img src="img/testing-libraries.png" alt="User Library List showing FLGHT4nn, RPGUNIT, and QDEVTOOLS"/>
-                    <div class="step-screenshot-caption">User Library List with FLGHT4nn, RPGUNIT, and QDEVTOOLS added</div>
+                    <img src="img/testing-libraries.png" alt="User Library List showing your library, RPGUNIT, and QDEVTOOLS"/>
+                    <div class="step-screenshot-caption">User Library List with FLGHT4nn, RPGUNIT, and QDEVTOOLS added.</div>
                   </div>
                 </div>
               </div>
@@ -85,7 +100,7 @@
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">7.2 — Create the CUSTCHK Source Member</div>
+            <div class="uc-title">6.2 — Create the CUSTCHK Source Member</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
@@ -93,17 +108,19 @@
               <div class="mode-step">
                 <div class="step-num">1</div>
                 <div class="step-body">
-                  <div class="step-desc">Create a clean, standalone SQLRPGLE module — the ideal target for RPGUnit. In the Object Browser, find the <code>QRPGLESRC</code> folder in your <code>FLGHT4nn</code> library. Right-click → <strong>New Member</strong>.</div>
+                  <div class="step-title">Create a new member</div>
+                  <div class="step-desc">Create a clean, standalone SQLRPGLE module — the ideal target for RPGUnit. In the Object Browser, find the <code>QRPGLESRC</code> folder in your <code>FLGHT4nn</code> library. To find it quickly, click the <strong>magnifying glass</strong> in the Object Browser and search for <code>QRPGLESRC</code>. Right-click the folder → <strong>New Member</strong>.</div>
                   <div class="step-screenshot">
                     <img src="img/add-member.png" alt="New member dialog in Code for IBM i"/>
-                    <div class="step-screenshot-caption">Right-click QRPGLESRC → New Member</div>
+                    <div class="step-screenshot-caption">Right-click QRPGLESRC → New Member.</div>
                   </div>
                 </div>
               </div>
               <div class="mode-step">
                 <div class="step-num">2</div>
                 <div class="step-body">
-                  <div class="step-desc">Enter the name <strong><code>CUSTCHK.SQLRPGLE</code></strong> and confirm. Paste the following source into the new member and save with <strong>Ctrl/Cmd + S</strong>:</div>
+                  <div class="step-title">Add the source</div>
+                  <div class="step-desc">Enter the name <strong><code>CUSTCHK.SQLRPGLE</code></strong> and confirm. Paste the following source into the new member and save with <strong>Ctrl/Cmd + S</strong>.</div>
                   <div class="step-prompt"><pre>**free
 ctl-opt nomain;
 
@@ -122,88 +139,214 @@ dcl-proc checkCustomerExists export;
 
   return (SQLCODE = 0 and rowCount > 0);
 end-proc;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                </div>
-              </div>
-            </div>
-          </div></div>
-        </div>
-
-        <div class="use-case">
-          <div class="use-case-header">
-            <div class="uc-title">7.3 — Run the RPGUnit Test Plan Creation Workflow</div>
-            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
-          </div>
-          <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">Click the <strong>workflow icon</strong> at the top of the Bob panel and choose <strong>RPGUnit Test Plan Creation</strong> in your library list.</p>
-            <div class="step-screenshot">
-              <img src="img/workflows-icon.png" alt="Workflows icon"/>
-              <div class="step-screenshot-caption">Workflows icon at the top of the Bob panel</div>
-            </div>
-            <div class="mode-steps">
-              <div class="mode-step">
-                <div class="step-num">1</div>
-                <div class="step-body"><div class="step-desc">Click <strong>Get Started</strong> and select your library <code>FLGHT4nn</code>.</div></div>
-              </div>
-              <div class="mode-step">
-                <div class="step-num">2</div>
-                <div class="step-body"><div class="step-desc">When prompted for the IFS project directory, enter a path unique to your library number, e.g. <code>/home/&lt;user&gt;/flght4nn</code>.</div></div>
-              </div>
-              <div class="mode-step">
-                <div class="step-num">3</div>
-                <div class="step-body"><div class="step-desc">If this is your first time, tell Bob to <strong>create a new test plan</strong> when asked. Select the <strong>default recommended path</strong> for the goal. Let Bob locate testable files automatically — it should find <code>CUSTCHK.SQLRPGLE</code> as the only suitable candidate. Select the exported procedure and proceed. Choose to <strong>validate the environment</strong>.</div></div>
-              </div>
-              <div class="mode-step">
-                <div class="step-num">4</div>
-                <div class="step-body"><div class="step-desc">If prompted to install <strong>RPGUnit</strong>, click <strong>Install</strong> and add it to your library list when asked. Do the same for <strong>QDEVTOOLS</strong> if prompted.</div></div>
-              </div>
-            </div>
-            <div class="info-box">💡 If Bob asks to run the RPGUnit Test Plan Creation workflow again at any point, select <strong>No thanks</strong>.</div>
-            <div class="info-box mt-s">Bob will write the test plan documents and store them in the IFS directory you specified. At the bottom of the chat panel, review the files it created — these Markdown documents will be used in 7.4.</div>
-          </div></div>
-        </div>
-
-        <div class="use-case">
-          <div class="use-case-header">
-            <div class="uc-title">7.4 — Run the RPGUnit Test Suite Implementation Workflow</div>
-            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
-          </div>
-          <div class="uc-body"><div class="uc-body-inner">
-            <div class="mode-steps">
-              <div class="mode-step">
-                <div class="step-num">1</div>
-                <div class="step-body"><div class="step-desc">Click the <strong>workflow icon</strong> at the top of the Bob panel and choose <strong>RPGUnit Test Suite Implementation</strong> in your library list. Click <strong>Proceed</strong> (the test plan from 7.3 is already ready).</div></div>
-              </div>
-              <div class="mode-step">
-                <div class="step-num">2</div>
-                <div class="step-body"><div class="step-desc">Select your library <code>FLGHT4nn</code>.</div></div>
-              </div>
-              <div class="mode-step">
-                <div class="step-num">3</div>
-                <div class="step-body"><div class="step-desc">Enter the same IFS project directory used in 7.3. Confirm the path to the test suites — Bob should pre-fill the correct default.</div></div>
-              </div>
-              <div class="mode-step">
-                <div class="step-num">4</div>
-                <div class="step-body">
-                  <div class="step-desc">Choose to <strong>validate the environment</strong>. If Bob prompts to download RPGUnit again, click <strong>Install</strong>, then <strong>Cancel</strong> on the follow-up popup that asks to delete the existing version. Bob will generate the test source members, run the suites, and iterate until the new tests pass or Bob discovers an error in the source code.</div>
-                  <div class="step-screenshot">
-                    <img src="img/tests-pass.png" alt="Tests passing in the IBM i Testing panel"/>
-                    <div class="step-screenshot-caption">Test results appear in the Test Results tab at the bottom of the screen</div>
+                  <div class="step-desc"><strong>What this code does:</strong>
+                    <ul class="detail-list">
+                      <li><code>ctl-opt nomain</code> — the module has no main program logic; it only supplies procedures that other programs (or test suites) can call.</li>
+                      <li><code>checkCustomerExists ... export</code> — the procedure is exported, which makes it callable from outside the module. Bob’s test plan workflow looks for exported procedures, so this is what makes the module testable.</li>
+                      <li>It takes a customer number (<code>custId</code>) and runs a <code>select count(*)</code> against the <code>CUSTOMRZ</code> table.</li>
+                      <li>It returns <code>*ON</code> only if the SQL succeeded (<code>SQLCODE = 0</code>) <strong>and</strong> at least one matching row exists; otherwise it returns <code>*OFF</code>.</li>
+                    </ul>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="info-box">💡 If any tests fail, ask Bob to explain the failure and help fix it.</div>
-            <div class="info-box mt-s">✅ <strong>You've used Bob's guided workflows to go from untested legacy RPG to a structured, executed RPGUnit test suite</strong> — without writing test boilerplate by hand.</div>
           </div></div>
         </div>
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">Lab 7 Wrap-Up</div>
+            <div class="uc-title">6.3 — Run the RPGUnit Test Plan Creation Workflow</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">In this lab you used Bob's guided RPGUnit workflows to go from untested legacy RPG to a structured, executed test suite — creating a test plan, generating RPGUnit source members, running the suites, and iterating until tests passed. No test boilerplate written by hand.</p>
+            <p class="uc-desc"><strong>What this workflow does:</strong> Before any test code is written, Bob analyzes your source and produces a <em>test plan</em> — a set of Markdown documents describing the module, the procedures to test, and the test cases to write. You review and approve each decision through the prompts below, so nothing is generated blindly. 6.4 turns this plan into real RPGUnit code.</p>
+            <p class="uc-desc">Click the <strong>workflow icon</strong> at the top of the Bob panel and choose <strong>RPGUnit Test Plan Creation</strong>.</p>
+            <div class="step-screenshot">
+              <img src="img/workflows-icon.png" alt="Workflows icon"/>
+              <div class="step-screenshot-caption">Workflows icon at the top of the Bob panel.</div>
+            </div>
+            <p class="uc-desc">Click <strong>Get Started</strong>, then make the following selections as Bob prompts you:</p>
+            <table class="data-table">
+              <thead><tr><th>Prompt</th><th>Selection</th></tr></thead>
+              <tbody>
+                <tr><td>Library</td><td><code>FLGHT4nn</code></td></tr>
+                <tr><td>IFS Project Directory</td><td>Leave as default (<code>/home/ITZUSER/FLGHT4nn</code>)</td></tr>
+                <tr><td>Test Plan Setup</td><td><strong>No, create a new one</strong></td></tr>
+                <tr><td>Create Test Plan</td><td>Leave as default</td></tr>
+              </tbody>
+            </table>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">Define the goal</div>
+                  <div class="step-desc">Leave the recommended goal, <strong>Document New Module and Test Suite</strong>, selected and click <strong>Proceed</strong>. This option combines the two actions below it — documenting the module (what procedures it exposes) and documenting a test suite (what tests to run against them) — and is the best choice when starting from scratch. The other options are for updating documents you already have.</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab6-plan-01-define-goal.png" alt="Define Goal prompt with the recommended option selected"/>
+                    <div class="step-screenshot-caption">Define Goal — keep the recommended option.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Locate and select the testable file</div>
+                  <div class="step-desc">Keep <strong>Locate (Recommended)</strong> so Bob searches your library for testable <code>RPGLE</code>/<code>SQLRPGLE</code> members automatically, and click <strong>Proceed</strong>. (<strong>Manual</strong> is only needed if you want to pick files yourself.)</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab6-plan-02-locate-testable-files.png" alt="Locate Testable Files prompt with Locate selected"/>
+                    <div class="step-screenshot-caption">Locate Testable Files — keep Locate (Recommended).</div>
+                  </div>
+                  <div class="step-desc">Bob should find <code>CUSTCHK.SQLRPGLE</code> as the only suitable candidate — it is the only member in your library with an exported procedure, which is why the count reads “1 procedure(s)”. Leave it checked and click <strong>Proceed</strong>.</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab6-plan-03-select-testable-files.png" alt="Select Testable Files showing CUSTCHK.SQLRPGLE"/>
+                    <div class="step-screenshot-caption">Select Testable Files — CUSTCHK.SQLRPGLE (1 procedure).</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">Select the exported procedure</div>
+                  <div class="step-desc">A single module can export many procedures. This step lets you choose which ones the test plan should cover. Leave <code>checkCustomerExists</code> checked and click <strong>Proceed</strong>.</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab6-plan-04-select-procedure.png" alt="Procedure selection showing checkCustomerExists"/>
+                    <div class="step-screenshot-caption">Select the exported procedure checkCustomerExists.</div>
+                  </div>
+                  <div class="step-desc">Then choose <strong>Open Module Template</strong>, review the file, and click <strong>Proceed</strong>. The module template is Bob’s draft description of the module and its procedures (parameters, return value, behavior). Reviewing it lets you confirm Bob understood the code correctly before it plans tests based on it.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">Validate the environment</div>
+                  <div class="step-desc">Bob checks that the libraries exist and are on your library list. <code>RPGUNIT</code> is required to compile and run RPGUnit test suites, and <code>QDEVTOOLS</code> is required for code coverage reporting. This is recommended even at the planning stage because existing test suites may be run if they exist. Leave both libraries checked and click <strong>Proceed</strong>.</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab6-plan-05-validate-environment.png" alt="Validate Environment prompt with RPGUNIT and QDEVTOOLS checked"/>
+                    <div class="step-screenshot-caption">Validate RPGUNIT and QDEVTOOLS.</div>
+                  </div>
+                  <div class="step-desc">If prompted to install <strong>RPGUnit</strong>, click <strong>Install</strong> and add it to your library list when asked. Do the same for <strong>QDEVTOOLS</strong> if prompted.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">5</div>
+                <div class="step-body">
+                  <div class="step-title">Generate the test plan documents</div>
+                  <div class="step-desc">Click <strong>Proceed</strong> to launch the subtask that generates the test plan documents. Bob runs this as a separate subtask, so you will see it inspect your source, list the existing test suites, and write the Markdown plan files into the IFS project directory. This can take a few minutes and may ask for approvals along the way.</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab6-plan-06-generate-test-plan.png" alt="Ready to Generate Test Plan Documents prompt"/>
+                    <div class="step-screenshot-caption">Ready to Generate Test Plan Documents — click Proceed.</div>
+                  </div>
+                  <div class="info-box">💡 <strong>Speed things up:</strong> You can reduce the number of approvals Bob asks for. Click <strong>Permissions</strong> at the bottom of the chat panel and enable <strong>Auto-approve</strong> (with the Read, Edit, Execute, and other permissions checked). Permissions granted here apply only to this task.</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab6-plan-07-auto-approve-permissions.png" alt="Auto-approve Permissions menu"/>
+                    <div class="step-screenshot-caption">Auto-approve Permissions menu at the bottom of the Bob panel.</div>
+                  </div>
+                  <div class="info-box">💡 If Bob asks to run the RPGUnit Test Plan Creation workflow again at any point, select <strong>No thanks</strong>.</div>
+                  <div class="info-box">When Bob finishes, open the test plan documents it created. They are stored in the IFS directory you specified, and you will use them in 6.4. It is worth skimming them now: they describe the tests Bob intends to write in 6.4.</div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">6.4 — Run the RPGUnit Test Suite Implementation Workflow</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc"><strong>What this workflow does:</strong> It reads the test plan documents from 6.3 and turns them into actual RPGUnit test source members. It then compiles them, runs them on your IBM i, and fixes problems until the tests pass or it finds a bug in the original source.</p>
+            <p class="uc-desc">Click the <strong>workflow icon</strong> at the top of the Bob panel and choose <strong>RPGUnit Test Suite Implementation</strong>. Click <strong>Proceed</strong> (the test plan from 6.3 is already ready). The screen’s <strong>Go To “Create RPGUnit Test Plan” Workflow</strong> button is only needed if you have not completed 6.3.</p>
+            <div class="step-screenshot">
+              <img src="img/lab6-impl-08-implement-test-plan.png" alt="Implement RPGUnit Test Plan prompt"/>
+              <div class="step-screenshot-caption">Implement RPGUnit Test Plan — click Proceed.</div>
+            </div>
+            <p class="uc-desc">Make the following selections as Bob prompts you:</p>
+            <table class="data-table">
+              <thead><tr><th>Prompt</th><th>Selection</th></tr></thead>
+              <tbody>
+                <tr><td>Library</td><td><code>FLGHT4nn</code></td></tr>
+                <tr><td>IFS Project Directory</td><td>Default path</td></tr>
+                <tr><td>Locate Test Plan Documents</td><td>Leave as default</td></tr>
+              </tbody>
+            </table>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">Locate the test plan documents</div>
+                  <div class="step-desc">Bob needs to know where 6.3 saved the plan. The defaults (<code>docs/testPlan</code> for the test plan root and <code>testSuites</code> for the sub-directory, both relative to your IFS project directory) match where the first workflow wrote its files, so leave them and click <strong>Locate</strong>.</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab6-impl-09-locate-test-plan-documents.png" alt="Locate Test Plan Documents prompt with default paths"/>
+                    <div class="step-screenshot-caption">Locate Test Plan Documents — keep the defaults.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Select the test plan document</div>
+                  <div class="step-desc">Bob lists every test suite plan it found. There is one, <code>1_CUSTCHK.md</code>, which describes the tests for the <code>CUSTCHK</code> module. Leave it checked and click <strong>Proceed</strong>. If you had planned several modules, you could choose which ones to implement here.</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab6-impl-10-select-test-plan-documents.png" alt="Select Test Plan Documents showing 1_CUSTCHK.md"/>
+                    <div class="step-screenshot-caption">Select Test Plan Documents — 1_CUSTCHK.md.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">Validate the environment</div>
+                  <div class="step-desc">This check is repeated because it is more important now: the test suites must actually compile and run, which needs <code>RPGUNIT</code> (and <code>QDEVTOOLS</code> for code coverage). Leave both libraries checked and click <strong>Proceed</strong>. If Bob prompts to download RPGUnit again, click <strong>Install</strong>, then <strong>Cancel</strong> on the follow-up popup that asks to delete the existing version (you do not want to remove the copy you installed in 6.1).</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab6-impl-11-validate-environment.png" alt="Validate Environment prompt before implementing test suites"/>
+                    <div class="step-screenshot-caption">Validate RPGUNIT and QDEVTOOLS.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">Implement the test plan</div>
+                  <div class="step-desc">Click <strong>Proceed</strong> to launch the subtask that implements the RPGUnit test suite source files. Bob will generate the test source members, compile them, run the suites, and iterate until the new tests pass or Bob discovers an error in the source code. If a test fails, Bob decides whether the test or the source is wrong, so you may see it edit and re-run the tests more than once.</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab6-impl-12-ready-to-implement.png" alt="Ready to Implement Test Plan prompt"/>
+                    <div class="step-screenshot-caption">Ready to Implement Test Plan — click Proceed.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">5</div>
+                <div class="step-body">
+                  <div class="step-title">Review the results</div>
+                  <div class="step-desc">Test results appear in the <strong>Test Results</strong> tab at the bottom of the screen and in the <strong>IBM i Testing</strong> panel. All five test cases for <code>checkCustomerExists</code> should pass.</div>
+                  <div class="step-desc">How to read the output:
+                    <ul class="detail-list">
+                      <li><strong>Compilation Successful</strong> — the generated test source compiled into a service program on your IBM i.</li>
+                      <li>Each ✔ line is one test case: <code>found</code>, <code>notFound</code>, <code>zeroCustId</code>, <code>maxCustId</code>, and <code>sqlError</code>, each with its run time.</li>
+                      <li>The <strong>RESULTS</strong> summary shows test files, test cases, and assertions passed/failed/errored/skipped; <strong>PASS</strong> at the bottom means everything succeeded.</li>
+                    </ul>
+                  </div>
+                  <div class="step-desc">Your exact test names, timings, and library name will differ slightly from the screenshot.</div>
+                  <div class="step-screenshot">
+                    <img src="img/lab6-impl-13-final-output.png" alt="Test Results tab showing 5 passing test cases"/>
+                    <div class="step-screenshot-caption">Test Results — the compilation succeeds and all test cases pass.</div>
+                  </div>
+                  <div class="info-box">💡 If any tests fail, ask Bob to explain the failure and help fix it.</div>
+                </div>
+              </div>
+            </div>
+            <div class="info-box mt-s">✅ <strong>You’ve used Bob’s guided workflows to go from untested legacy RPG to a structured, executed RPGUnit test suite</strong> — without writing test boilerplate by hand.</div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">Lab 6 Wrap-Up</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">In this lab you used Bob’s guided RPGUnit workflows to go from untested legacy RPG to a structured, executed test suite — creating a test plan, generating RPGUnit source members, running the suites, and iterating until tests passed. No test boilerplate written by hand.</p>
           </div></div>
         </div>
 
