@@ -60,6 +60,19 @@
                   <div class="step-desc">In <strong>IBM i Developer</strong> mode, paste this prompt into the Bob chat:</div>
                   <div class="step-prompt"><pre>Preview the display file FRS021DF from FLGHT4nn/QDDSSRCD and list every field on the Flight Maintenance screen, noting the input/output type of each and the screen-field naming convention (e.g. SFLGHT, SMILES, SSEATS, SPRICE). Do not modify anything.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="info-box">Bob should preview the screen and list fields such as Flight Number, From/To City, Departure/Arrival Time, Mileage, Seats Available, and Ticket Price, and identify the <code>S</code>-prefix naming pattern (<code>SFLGHT</code>, <code>SMILES</code>, <code>SSEATS</code>, <code>SPRICE</code>).</div>
+                  <div class="step-screenshot">
+                    <img src="img/prev3.png" alt="Rendered preview of the FRS021DF Flight Maintenance screen with the Mileage field"/>
+                    <div class="step-screenshot-caption">The Flight Maintenance screen as it looks today, with Mileage but no flight-hours field</div>
+                  </div>
+                  <div class="step-desc mt-s">Optional: you can also preview the screen yourself. In the Object Browser, search for <code>QDDSSRCD</code>, expand it, open <code>FRS021DF</code>, and click <strong>Preview all</strong> at the top of the source.</div>
+                  <div class="step-screenshot">
+                    <img src="img/search1.png" alt="Searching for QDDSSRCD in the Object Browser"/>
+                    <div class="step-screenshot-caption">Use the search icon in the Object Browser and type <code>QDDSSRCD</code>. <em>This example shows a different library number. Yours will show <code>FLGHT4nn</code>.</em></div>
+                  </div>
+                  <div class="step-screenshot">
+                    <img src="img/updated-search3.png" alt="Opening FRS021DF in QDDSSRCD and clicking Preview all"/>
+                    <div class="step-screenshot-caption">Open <code>FRS021DF</code> and click <strong>Preview all</strong>. <em>This example shows a different library number. Yours will show <code>FLGHT4nn</code>.</em></div>
+                  </div>
                 </div>
               </div>
               <div class="mode-step">

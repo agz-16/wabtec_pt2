@@ -221,6 +221,10 @@ In this step, we are linking the SSH key with the server to make a connection. Y
 
    Scroll down and click **Save Settings**. Your named filter will now appear in the Object Browser, and you can navigate and expand the members inside your library.
 
+   ![User Library List and Object Browser with the library filter ready to expand](img/expand.png)
+
+   *Your filter appears under **Object Browser**. Click the arrow to expand it. *This example shows `FLGHT403`. Yours will show `FLGHT4nn`.**
+
 4. **Set the workspace to Library List** — Throughout the labs you'll see references to setting the scope or workspace to **QSYS** or your **Library List**. This is because Bob can work on local files on your laptop *and* on the IBM i you just connected to — all the labs focus on the IBM i.
 
    Click the **+** icon above the Bob chat window. When the options appear in the center of the screen, make sure your library is listed under **New Task in Library List** and select that option.
