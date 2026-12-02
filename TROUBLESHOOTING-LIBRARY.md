@@ -11,9 +11,27 @@ How to use an entry:
 - Keep literal placeholder tokens (`FLGHT4nn`, `30nn`, `<myIPaddress>`, `4nn`). They are autofilled only inside `pre`, `code`, `.step-title`, `.step-desc`, `.uc-desc`, `.info-box`, `.warn-box`, `.detail-intro`, `.data-table td`, `.step-screenshot-caption` (see [`AGENTS.md`](AGENTS.md)).
 - Do not add links to where the private key is stored, and do not commit keys or IPs.
 
-Contents: [A. Setup](#a-setup--accounts-modes-connection) · [B. Bob usage](#b-bob-usage-across-labs) · [C. Understand / `/init`](#c-init-and-understand) · [D. Modernization and change workflows](#d-modernization-and-change-workflows) · [E. Database](#e-database-mode) · [F. RPGUnit](#f-rpgunit) · [G. Running app errors (RPG0211)](#g-running-the-flight400-app--missing-compiled-programs) · [H. SSH tunnel and React](#h-ssh-key-tunnel-and-react-app-from-old-lab-4)
+Contents: [A. Setup](#a-setup--accounts-modes-connection) · [B. Bob usage](#b-bob-usage-across-labs) · [C. Understand / `/init`](#c-init-and-understand) · [D. Modernization and change workflows](#d-modernization-and-change-workflows) · [E. Database](#e-database-mode) · [F. RPGUnit](#f-rpgunit) · [G. Running app errors (RPG0211)](#g-running-the-flight400-app--missing-compiled-programs) · [H. SSH tunnel and React](#h-ssh-key-tunnel-and-react-app-from-old-lab-4) · [I. Guide-only entries](#i-guide-only-entries-added-with-the-troubleshooting-accordions)
 
 ---
+
+## Where each entry lives on the published guide
+
+The guide now shows each troubleshooting item twice: as an inline note at the step (tagged with its `TS-nn`) and in a **Troubleshooting** accordion at the end of each lab (the Setup accordion is **0.6**). The `docs/tracks/` files are the live copy; the **Fix** text below stays the reference copy. Line numbers in the older "Current source" links below are out of date.
+
+| Lab / section | File | Inline notes and accordion entries |
+|---|---|---|
+| Setup (0.6) | `docs/tracks/setup.html` | TS-01 to TS-10, TS-31 |
+| Lab 1 | `docs/tracks/track-5.html` | TS-11, TS-39, TS-40, TS-41, TS-42 |
+| Lab 2 | `docs/tracks/track-1.html` | TS-10, TS-11, TS-42 |
+| Lab 3 | `docs/tracks/track-2.html` | TS-07, TS-10, TS-42 |
+| Lab 4 | `docs/tracks/track-3.html` | TS-08, TS-10, TS-14, TS-42, TS-44 |
+| Lab 5 | `docs/tracks/track-4.html` | TS-10, TS-11, TS-16, TS-17, TS-21, TS-36, TS-37, TS-38, TS-43, TS-46 |
+| Lab 6 | `docs/tracks/track-6.html` | TS-11, TS-18, TS-24, TS-25, TS-26, TS-45 |
+
+Not on the published guide (no lab uses them): TS-12, TS-13, TS-15, TS-19, TS-20, TS-22, TS-23, TS-27 to TS-30, TS-32 to TS-35.
+
+When you change a fix, update the inline note, the accordion entry in the same track file, and the text below. The `TS-nn` accordion text lives in each track file; there is no shared include.
 
 ## A. Setup — accounts, modes, connection
 
@@ -300,6 +318,56 @@ Inside the long skill text in [`docs/tracks/track-7.html`](docs/tracks/track-7.h
 | `npm install` hangs | Always pass `--ignore-scripts` |
 | `nohup npm run dev` tool call canceled | Use the `start-dev.sh` pattern |
 | `node: No such file or directory` | PATH is not inherited in PASE; export `PATH=/QOpenSys/pkgs/bin:/QOpenSys/usr/bin:/usr/bin:/bin` at the top of every wrapper script |
+
+---
+
+## I. Guide-only entries added with the troubleshooting accordions
+
+These came from the published tracks, not the old library.
+
+### TS-36 — Understand icon is not in the Activity Bar
+- **Applies to:** Lab 5, step 5.1.
+- **Fix:** Open the command palette (**Cmd+Shift+P** / **Ctrl+Shift+P**), type **get started with understand**, and select **IBM Bob Premium Package for i: Get Started with Understand**.
+
+### TS-37 — Bob asks what the report should contain or shows a menu
+- **Applies to:** Lab 5, step 5.3.
+- **Fix:** Choose **A different task, which I will describe next** and paste the prompt again. Always send the task in the same message as the file path.
+
+### TS-38 — A search fails with a connection error
+- **Applies to:** Lab 5, step 5.3.
+- **Fix:** Ask Bob to search one source file at a time. This is usually server load, not a failed analysis.
+
+### TS-39 — Bob does not seem to see the PDF
+- **Applies to:** Lab 1, step 1.2.
+- **Fix:** Re-attach the PDF, confirm it shows as attached in the chat input, and resend the prompt.
+
+### TS-40 — The PDF opens in the browser instead of saving
+- **Applies to:** Lab 1, step 1.1.
+- **Fix:** Use the **Download** button or right-click and save. Attach the saved file. If you missed the link, ask the instructor.
+
+### TS-41 — Page or rule numbers differ from the PDF
+- **Applies to:** Lab 1, step 1.4.
+- **Fix:** Use the page number shown in your PDF viewer. If a rule number does not match, ask Bob to correct the citation.
+
+### TS-42 — Bob's output does not match the guide word for word
+- **Applies to:** Labs 1 to 4 (all prompt-driven labs).
+- **Fix:** Wording, order and detail will differ. Check the output covers the points the guide lists. If something is missing, ask a follow-up in the same chat.
+
+### TS-43 — Understand results look out of date or the scan is missing
+- **Applies to:** Lab 5, step 5.1.
+- **Fix:** Understand shows the library as of the last scan. Rescan after any change. If no application for `FLGHT4nn` shows **SCANNED**, scan it. Never use another library's scan.
+
+### TS-44 — Sign-on fails because the password was mistyped
+- **Applies to:** Lab 4, step 4.1 (5250 sign-on).
+- **Fix:** The password is hidden as you type. Copy it from the instructor and paste it after pressing **Tab** (**Command+V** on Mac, **Ctrl+V** on Windows).
+
+### TS-45 — RPGUnit environment validation fails
+- **Applies to:** Lab 6, steps 6.1 and 6.3.
+- **Fix:** Add `RPGUNIT` and `QDEVTOOLS` to the User Library List alongside `FLGHT4nn`. Confirm RPGUnit shows as installed under **Components** in the connection settings.
+
+### TS-46 — The Lab 4 plan file is missing
+- **Applies to:** Lab 5 (continues Lab 4).
+- **Fix:** Use the same library and ideally the same chat. The plan is at `/home/ITZUSER/FLGHT4nn/plans/FLHRS-plan.md`. If it is missing, ask Bob to save the Lab 4 plan to that path.
 
 ---
 

@@ -44,6 +44,7 @@
                 <div class="step-num">1</div>
                 <div class="step-body">
                   <div class="step-desc">In Code for IBM i, open the <code>FRS401</code> member in <code>QRPGSRC</code> under <code>FLGHT4nn</code>. Then start a new Bob task in <strong>IBM i Developer</strong> mode with <strong>(QSYS) Library List</strong> as the scope.</div>
+                  <div class="info-box">💡 <strong>(TS-10)</strong> If Bob works on local laptop files instead of IBM i, click <strong>+</strong> above the chat, choose <strong>New Task in Library List</strong> with your library listed, and check that the scope shows Library List.</div>
                 </div>
               </div>
               <div class="mode-step">
@@ -51,7 +52,7 @@
                 <div class="step-body">
                   <div class="step-desc">Copy and paste into Bob:</div>
                   <div class="step-prompt"><pre>Read the RPG source member FLGHT4nn/QRPGSRC(FRS401). Confirm the exact member you read, explain what it does in one sentence, and quote one RPG statement that supports your explanation. Keep this read-only.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="info-box">Bob may pause and ask for approval. Click <strong>Approve</strong> each time to continue.</div>
+                  <div class="info-box"><strong>(TS-11)</strong> Bob may pause and ask for approval. Click <strong>Approve</strong> each time to continue.</div>
                 </div>
               </div>
             </div>
@@ -140,6 +141,39 @@ Return the revised Markdown in chat.</pre><button class="copy-btn" aria-label="C
           </div>
           <div class="uc-body"><div class="uc-body-inner">
             <p class="uc-desc">In this lab you used Bob to understand one program, find its caller, trace the execution path and generate a reusable Markdown document with a sequence diagram and source references. You then refined the document by fixing anything that was unverified. The whole lab was read-only, so nothing in your library changed.</p>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">Lab 2 Troubleshooting</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">If something goes wrong in this lab, check the matching item below. The <strong>TS-nn</strong> number is the same one shown in the note at the step where the problem usually happens.</p>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">TS-10 — Bob works on laptop files instead of IBM i (chat scope)</div>
+                  <div class="step-desc">Click <strong>+</strong> above the Bob chat. Confirm your library is listed under <strong>New Task in Library List</strong> and select that option. Then verify the chat scope shows Library List. Bob can work on laptop files and on IBM i, and all labs target IBM i.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">TS-11 — Bob pauses and waits</div>
+                  <div class="step-desc">Bob may pause for approval, for example to read files or write a report. Click <strong>Approve</strong> each time to continue.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">TS-42 — Bob’s output does not match the guide word for word</div>
+                  <div class="step-desc">Bob’s wording, order and level of detail will differ from the descriptions in this guide. That is expected. Check that the output covers the points the guide lists. If something is missing, ask Bob a follow-up in the same chat.</div>
+                </div>
+              </div>
+            </div>
           </div></div>
         </div>
 

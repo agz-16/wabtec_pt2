@@ -43,6 +43,7 @@
                 <div class="step-num">1</div>
                 <div class="step-body">
                   <div class="step-title">Connect to the i Server</div>
+                  <div class="info-box">💡 <strong>(TS-07)</strong> If the connection times out or drops, wait 15–30 seconds and connect again.</div>
                 </div>
               </div>
               <div class="mode-step">
@@ -51,6 +52,7 @@
                   <div class="step-title">Open the IBM Bob chat</div>
                   <div class="step-desc">At the bottom of the Bob chat, set the scope to <strong>Library List</strong>.</div>
                   <div class="step-screenshot"><img src="img/lab3-scope-library-list.png" alt="Bob chat input showing Agent mode and the Library List scope"/></div>
+                  <div class="info-box">💡 <strong>(TS-10)</strong> If Bob works on local laptop files instead of IBM i, click <strong>+</strong> above the chat, choose <strong>New Task in Library List</strong> with <code>FLGHT4nn</code> listed, and check that the scope shows Library List.</div>
                 </div>
               </div>
               <div class="mode-step">
@@ -187,6 +189,39 @@ List the three highest-priority technical actions an IBM i developer should perf
           </div>
           <div class="uc-body"><div class="uc-body-inner">
             <p class="uc-desc">In this lab you identified and analyzed two defects in <code>FRS021</code>: a <code>CRTBNDRPG</code> compilation failure and a runtime airline lookup key mismatch, without modifying the source code.</p>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">Lab 3 Troubleshooting</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">If something goes wrong in this lab, check the matching item below. The <strong>TS-nn</strong> number is the same one shown in the note at the step where the problem usually happens.</p>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">TS-07 — Connection to IBM i times out or drops</div>
+                  <div class="step-desc">Wait 15–30 seconds and click <strong>Connect</strong> again. The server queues incoming connections when many participants authenticate at the same time.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">TS-10 — Bob works on laptop files instead of IBM i (chat scope)</div>
+                  <div class="step-desc">Click <strong>+</strong> above the Bob chat. Confirm your library is listed under <strong>New Task in Library List</strong> and select that option. Then verify the chat scope shows Library List. Bob can work on laptop files and on IBM i, and all labs target IBM i.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">TS-42 — Bob’s output does not match the guide word for word</div>
+                  <div class="step-desc">Bob’s wording, order and level of detail will differ from the descriptions in this guide. That is expected. Check that the output covers the points the guide lists. If something is missing, ask Bob a follow-up in the same chat.</div>
+                </div>
+              </div>
+            </div>
           </div></div>
         </div>
 

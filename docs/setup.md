@@ -8,7 +8,7 @@ Complete all steps below before starting any lab. Start by installing and loggin
 
 ## 0.1 — Prerequisite Bob Setup
 
-Check your inbox for the **"You've been invited to join your team"** email, then follow these steps to install Bob and sign in for the first time. If you did not receive an email, please reach out to your manager or IBM representative.
+Check your inbox for the **"You've been invited to join your team"** email, then follow these steps to install Bob and sign in for the first time. If you did not receive an email, please reach out to your manager or IBM representative. **(TS-01)**
 
 1. **Create your IBM ID** — Open the invitation email and click the link to create your IBM ID. This gives you an account to access IBM Bob.
 
@@ -24,7 +24,7 @@ Check your inbox for the **"You've been invited to join your team"** email, then
 
    Under the **General** tab, confirm that coins are listed in your budget at **100% remaining** — this means your account is active and ready. You're all set even if you don't see a team name matching the screenshot below.
 
-   > 💡 **Team dropdown:** If you have used Bob before and belong to multiple teams, a team dropdown will appear — make sure it shows a team with **Bobathon** in the name. If you only belong to one team, the dropdown may not be visible at all, which is expected.
+   > 💡 **Team dropdown (TS-02):** If you have used Bob before and belong to multiple teams, a team dropdown will appear — make sure it shows a team with **Bobathon** in the name. If you only belong to one team, the dropdown may not be visible at all, which is expected.
 
    ![Bob team selector showing Bobathon account option](img/change-team.png)
 
@@ -66,13 +66,13 @@ In this step, you will be installing two extensions required for the Bob for i L
 
 5. **Install Premium Package for i** — Further down the panel, next to the **Add ons** setting, you should see "IBM Bob Premium Package for i" displayed. Click **Install**. This is a required activation within Settings to fully connect the Premium Package. After it's done downloading, Bob may ask you to restart. If so, accept and re-open the Bob app.
 
-   > ⚠️ If you do not see the add-on, please contact your manager or IBM representative. This means you likely do not have access to the environment. Also make sure you are in the right team.
+   > ⚠️ **TS-03:** If you do not see the add-on, please contact your manager or IBM representative. This means you likely do not have access to the environment. Also make sure you are in the right team.
 
    ![IBM Bob Premium Package for i shown next to the Add ons setting with an Install button](img/activatedd.png)
 
    *Click Install next to IBM Bob Premium Package for i under Add ons*
 
-6. **Confirm it is activated in Bob** — Finally, click the icon in the very top right corner (shown in the first screenshot below). This will open the Bob chat interface on the right-hand side. Using this interface is how you will interact with Bob. Then click **Agent** or the **+** sign, and you should see the **IBM i Developer** and **IBM i Database** modes listed as options. If they do not appear, your IBM Bob account likely has not been linked to your Premium Package for i entitlements yet. If you do not see both modes, reach out to your manager or IBM representative.
+6. **Confirm it is activated in Bob** — Finally, click the icon in the very top right corner (shown in the first screenshot below). This will open the Bob chat interface on the right-hand side. Using this interface is how you will interact with Bob. Then click **Agent** or the **+** sign, and you should see the **IBM i Developer** and **IBM i Database** modes listed as options. If they do not appear, your IBM Bob account likely has not been linked to your Premium Package for i entitlements yet. If you do not see both modes, reach out to your manager or IBM representative. **(TS-04)**
 
    ![Icon in the top-right corner of Bob to return to the chat](img/sidebar-button.png)
 
@@ -126,7 +126,7 @@ Now we will connect to the TechZone Application by choosing your server, IP addr
 
 1. **Locate your assigned IP address and library number** — Your instructor will share the server IP address with you and display a spreadsheet assigning each participant a library number. Each participant has their own copy of the FLIGHT400 application in an isolated library named **FLGHT4nn** (e.g. FLGHT401, FLGHT402). Use only your assigned number throughout the lab so everyone can work independently without overwriting each other.
 
-   > 💡 **Spelling note:** The library name is `FLGHT4nn` — note there is **no "I"** in FLGHT. Your instructor may say "Flight 4-nn" verbally, but when typing always use `FLGHT4nn` (F‑L‑G‑H‑T).
+   > 💡 **Spelling note (TS-08):** The library name is `FLGHT4nn` — note there is **no "I"** in FLGHT. Your instructor may say "Flight 4-nn" verbally, but when typing always use `FLGHT4nn` (F‑L‑G‑H‑T).
 
 2. **Type in the IP address from your instructor** — Type the IP address provided by your instructor into the box below. You only do this once — all connection settings and prompts across this guide will update to match.
 
@@ -157,11 +157,11 @@ Now we will connect to the TechZone Application by choosing your server, IP addr
    | 19 |  | `FLGHT419` | 3019 | `http://localhost:3019` |
    | 20 |  | `FLGHT420` | 3020 | `http://localhost:3020` |
 
-   > 💡 **Note:** The **Dev Port** (`30nn`) is only used later in **Lab 4** when launching the modernized web application.
+   > 💡 **Note:** The **Dev Port** (`30nn`) is not used by the labs in this guide. You can ignore it.
 
 4. **Verify it is working**
 
-   > ✅ **Verify your setup** When setup is complete, you should see a floating status banner in the bottom-right corner of this screen with a green check mark and no warning icon. For example: `✅ Student 8 · FLGHT408 :3008` Your numbers will match the library row you selected. If you see a warning icon or anything looks different, don't worry. See the **Debugging** step below, which explains the common errors and how to fix them. Need help debugging the status banner? `⚠ Set your IP address and library (step 0.3)` — neither your IP nor library has been set up yet. `⚠ Set your library (step 0.3)` — your IP is saved, but you haven't clicked **Select** on your library row. `Student 1 · FLGHT401 :3001 · ⚠ Set your IP address (step 0.3)` — your library is selected, but your IP address is missing. `✅ Student 1 · FLGHT401 :3001` — all set! The green check mark appears, warnings disappear, and your guide is ready. Want to switch or change your current library? This should only be done if you accidentally clicked the wrong library or if the instructor reassigned you to a different library number. To switch, click the **Switch Library** button located to the right of `✅ Active Library: FLGHT4nn (Student #nn) | Dev Port: 30nn`. This will expand all library rows while keeping your currently selected library highlighted. Simply click **Select** on your new library number and confirm the switch.
+   > ✅ **Verify your setup** When setup is complete, you should see a floating status banner in the bottom-right corner of this screen with a green check mark and no warning icon. For example: `✅ Student 8 · FLGHT408 :3008` Your numbers will match the library row you selected. If you see a warning icon or anything looks different, don't worry. See the **Debugging** step below, which explains the common errors and how to fix them. Need help debugging the status banner? (TS-05) `⚠ Set your IP address and library (step 0.3)` — neither your IP nor library has been set up yet. `⚠ Set your library (step 0.3)` — your IP is saved, but you haven't clicked **Select** on your library row. `Student 1 · FLGHT401 :3001 · ⚠ Set your IP address (step 0.3)` — your library is selected, but your IP address is missing. `✅ Student 1 · FLGHT401 :3001` — all set! The green check mark appears, warnings disappear, and your guide is ready. Want to switch or change your current library? (TS-06) This should only be done if you accidentally clicked the wrong library or if the instructor reassigned you to a different library number. To switch, click the **Switch Library** button located to the right of `✅ Active Library: FLGHT4nn (Student #nn) | Dev Port: 30nn`. This will expand all library rows while keeping your currently selected library highlighted. Simply click **Select** on your new library number and confirm the switch.
 
 ---
 
@@ -173,7 +173,7 @@ In this step, we are linking the SSH key with the server to make a connection. Y
 
    > 💡 **Tip:** Keep `primary_key.pem` in a known folder on your computer (such as your **Downloads** folder) so you can easily browse to it when connecting.
 
-   > 💡 **Key permissions:** You don't need to change anything on the key file now. If you reach Lab 4 and SSH reports **UNPROTECTED PRIVATE KEY FILE**, follow the key-permissions fix (**T2**, mostly Windows) in the **Lab 4 Troubleshooting** section.
+   > 💡 **Key permissions (TS-31):** You don't need to change anything on the key file now. If the connection in step 0.5 fails with a message about the key file permissions (for example **UNPROTECTED PRIVATE KEY FILE**), follow **TS-31** in **0.6 — Troubleshooting** at the end of this Setup section.
 
 ---
 
@@ -193,9 +193,9 @@ In this step, we are linking the SSH key with the server to make a connection. Y
 
    *IBM i connection panel*
 
-   > 💡 **Connection tip:** If the connection times out or drops on your first attempt, wait 15–30 seconds and click connect again. When many participants authenticate at the same moment, the server queues incoming connections.
+   > 💡 **Connection tip (TS-07):** If the connection times out or drops on your first attempt, wait 15–30 seconds and click connect again. When many participants authenticate at the same moment, the server queues incoming connections.
 
-2. **Add your assigned library to the User Library List** — In the Code for IBM i extension (arrow in the picture below), navigate to the **User Library List** section and click the **+** icon. An input field will pop up at the top of the screen — type `FLGHT4nn` and press **Enter**. You'll then see your library added to the list. Remember: **no "I"** — it's `FLGHT`, not `FLIGHT`.
+2. **Add your assigned library to the User Library List** — In the Code for IBM i extension (arrow in the picture below), navigate to the **User Library List** section and click the **+** icon. An input field will pop up at the top of the screen — type `FLGHT4nn` and press **Enter**. You'll then see your library added to the list. Remember: **no "I"** (TS-08) — it's `FLGHT`, not `FLIGHT`.
 
    ![User Library List section in the Code for IBM i extension](img/add-library.png)
 
@@ -213,7 +213,7 @@ In this step, we are linking the SSH key with the server to make a connection. Y
 
    Name your filter (e.g. your assigned number). In **Libraries**, enter your assigned library `FLGHT4nn`. For **Object types**, change it to **\*ALL** to see all object types: `*PGM` (RPG and CL programs), `*FILE` (display and database files), `*MENU` (application menus).
 
-   > ⚠️ **Use `*ALL`, not `*`** — the wildcard `*` does not work for filtering object types in the Object Browser. You must type `*ALL` exactly.
+   > ⚠️ **TS-09 — Use `*ALL`, not `*`** — the wildcard `*` does not work for filtering object types in the Object Browser. You must type `*ALL` exactly.
 
    ![Object Browser filter fields with Object types set to *ALL](img/objectfilter.jpeg)
 
@@ -233,4 +233,59 @@ In this step, we are linking the SSH key with the server to make a connection. Y
 
    *Verify the chat scope shows Library List*
 
+   > 💡 **Bob is working on laptop files instead of IBM i? (TS-10)** Click **+** above the chat again and choose **New Task in Library List**. See **0.6 — Troubleshooting** for more.
+
    > 🎉 **Congratulations!** You have completed the environment setup and are now ready to move on to the labs!
+
+---
+
+## 0.6 — Troubleshooting
+
+If something goes wrong in this lab, check the matching item below. The **TS-nn** number is the same one shown in the note at the step where the problem usually happens.
+
+1. **TS-01 — No Bob invitation email** — Contact your manager or IBM representative.
+
+2. **TS-02 — Wrong Bob team or no team dropdown** — If you belong to multiple teams, a team dropdown appears. Make sure it shows a team with **Bobathon** in the name. If you belong to only one team, the dropdown may not be visible, which is expected.
+
+3. **TS-03 — IBM Bob Premium Package for i add-on not visible** — Contact your manager or IBM representative. It likely means you do not have access to the environment. Also make sure you are in the right team (TS-02).
+
+4. **TS-04 — IBM i Developer or IBM i Database mode is missing** — Click **Agent** or the **+** button on the left of the chat panel. The IBM i modes should be listed there.
+
+   If they still do not appear, your IBM Bob account has likely not been linked to the Premium Package for i entitlements. Reach out to your manager or IBM representative.
+
+5. **TS-05 — Status banner shows a warning** — `⚠ Set your IP address and library (step 0.3)` means neither your IP nor your library is set.
+
+   `⚠ Set your library (step 0.3)` means your IP is saved, but you have not clicked **Select** on your library row.
+
+   `Student n · FLGHT4nn :30nn · ⚠ Set your IP address (step 0.3)` means your library is selected, but your IP address is missing.
+
+   `✅ Student n · FLGHT4nn :30nn` means all set.
+
+6. **TS-06 — You selected the wrong library or were reassigned** — Click **Switch Library** to the right of `✅ Active Library: FLGHT4nn (Student #nn) | Dev Port: 30nn`. All rows expand with your current one highlighted. Click **Select** on the new number and confirm.
+
+7. **TS-07 — Connection to IBM i times out or drops** — Wait 15–30 seconds and click **Connect** again. The server queues incoming connections when many participants authenticate at the same time.
+
+8. **TS-08 — Library not found: FLIGHT instead of FLGHT** — There is no “I”. The library is `FLGHT4nn`, not `FLIGHT4nn`. Use `FLGHT4nn` in every command and library name.
+
+9. **TS-09 — Object Browser filter shows nothing** — Use `*ALL`, not `*`, for **Object types**. The wildcard `*` does not work for filtering object types in the Object Browser. Type `*ALL` exactly.
+
+10. **TS-10 — Bob works on laptop files instead of IBM i (chat scope)** — Click **+** above the Bob chat. Confirm your library is listed under **New Task in Library List** and select that option. Then verify the chat scope shows Library List. Bob can work on laptop files and on IBM i, and all labs target IBM i.
+
+11. **TS-31 — SSH or the connection reports UNPROTECTED PRIVATE KEY FILE** — Other users on your computer can read `primary_key.pem`, so it is refused. Run the commands below from the folder that holds the key (these examples use **Downloads**).
+
+   **macOS or Linux:**
+
+   ```
+   cd ~/Downloads
+   chmod 600 primary_key.pem
+   ```
+
+   **Windows PowerShell:** check the permissions, then restrict the file to your own account (run PowerShell as Administrator if it fails). Run `icacls primary_key.pem` again to confirm, then retry the connection.
+
+   ```
+   cd $HOME\Downloads
+   icacls primary_key.pem
+   icacls primary_key.pem /inheritance:r /grant:r "$($env:USERNAME):R"
+   ```
+
+   Only if `icacls` still lists an unusual `BUILTIN\BUILTIN` entry (SID `S-1-5-32`), remove just that entry with `icacls primary_key.pem /remove:g "*S-1-5-32"`. Do not remove other entries. Ask IT if you are unsure.

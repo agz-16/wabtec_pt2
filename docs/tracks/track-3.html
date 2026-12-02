@@ -38,7 +38,7 @@
           </tbody>
         </table>
         <div class="warn-box mt-m">⚠️ <strong>This lab is planning only.</strong> Nothing is implemented. Bob does not edit source, compile, or change any object in your library. The only file Bob creates is one Markdown document, the plan.</div>
-        <div class="info-box mt-m"><strong>Before you begin:</strong> In the Bob chat panel, verify that you are in <strong>IBM i Developer</strong> mode, set scope to <strong>Library List (QSYS)</strong>, and confirm <code>FLGHT4nn</code> is on the library list. If Bob works on local laptop files instead, click <strong>+</strong> above the chat, select <strong>New Task in Library List</strong> with your library listed, and check that the scope shows Library List. You stay in Developer mode for the whole lab.</div>
+        <div class="info-box mt-m"><strong>Before you begin:</strong> In the Bob chat panel, verify that you are in <strong>IBM i Developer</strong> mode, set scope to <strong>Library List (QSYS)</strong>, and confirm <code>FLGHT4nn</code> is on the library list. If Bob works on local laptop files instead, click <strong>+</strong> above the chat, select <strong>New Task in Library List</strong> with your library listed, and check that the scope shows Library List <strong>(TS-10)</strong>. You stay in Developer mode for the whole lab.</div>
         <div class="info-box mt-m"><strong>Your library name:</strong> The guide fills in your own library name and number everywhere it appears, after you pick your library in Setup. If a library name below still ends in a placeholder instead of your two-digit number, go back to Setup, pick your library, and then return here.</div>
       </div>
 
@@ -67,6 +67,7 @@
                 <div class="step-body">
                   <div class="step-title">Open the 5250 terminal in Bob</div>
                   <div class="step-desc">Now see the screen live. Bob has a built-in 5250 terminal that uses your existing IBM i connection. There is nothing to install and no extra SSH command. Make sure Bob is still connected to your IBM i. In the bottom status bar, hover over your IBM i connection name and click <strong>Terminals</strong>. When you see the prompt <strong>Select a terminal type</strong> at the top of the window, choose <strong>5250</strong> (not PASE). You should see the IBM i <strong>Sign On</strong> screen.</div>
+                  <div class="info-box">💡 <strong>(TS-14)</strong> If the 5250 terminal will not open, it is not blocking. Skip to <strong>4.2</strong>. The rest of the lab does not need it.</div>
                   <div class="step-screenshot">
                     <img src="img/hover-click-terminals.png" alt="Hovering over the connection name in the status bar and clicking Terminals"/>
                     <div class="step-screenshot-caption">Hover over your connection name in the status bar, then click <strong>Terminals</strong></div>
@@ -90,7 +91,7 @@
                     <img src="img/5250user.png" alt="Sign On screen with the user name entered"/>
                     <div class="step-screenshot-caption">Enter your username, then press <strong>Tab</strong></div>
                   </div>
-                  <div class="info-box">💡 Your password is hidden as you type, so typos are easy to miss. We recommend copying the password your instructor provided and pasting it in once you press <strong>Tab</strong> after your username (<strong>Command+V</strong> on a Mac, <strong>Ctrl+V</strong> on Windows).</div>
+                  <div class="info-box">💡 <strong>(TS-44)</strong> Your password is hidden as you type, so typos are easy to miss. We recommend copying the password your instructor provided and pasting it in once you press <strong>Tab</strong> after your username (<strong>Command+V</strong> on a Mac, <strong>Ctrl+V</strong> on Windows).</div>
                   <div class="step-screenshot">
                     <img src="img/menuscreen.png" alt="IBM i Main Menu"/>
                     <div class="step-screenshot-caption">After you press <strong>Enter</strong> you land on the main menu</div>
@@ -101,7 +102,7 @@
                 <div class="step-num">4</div>
                 <div class="step-body">
                   <div class="step-title">Add your library</div>
-                  <div class="step-desc">On the command line, type the command below and press <strong>Enter</strong>. You should see the message <strong>Library FLGHT4nn added to library list.</strong></div>
+                  <div class="step-desc">On the command line, type the command below and press <strong>Enter</strong>. You should see the message <strong>Library FLGHT4nn added to library list.</strong> If the library is not found, check the spelling: there is no “I” in <code>FLGHT4nn</code> <strong>(TS-08)</strong>.</div>
                   <div class="step-prompt"><pre>ADDLIBLE FLGHT4nn</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-screenshot">
                     <img src="img/5250-com1.png" alt="ADDLIBLE command typed on the Main Menu command line"/>
@@ -127,7 +128,7 @@
                     <img src="img/flightmatscreen.png" alt="Flight Maintenance System - Flight Schedule screen"/>
                     <div class="step-screenshot-caption">Flight Maintenance screen before adding the new field</div>
                   </div>
-                  <div class="warn-box">⚠️ Exit the 5250 screen with <strong>F3</strong> before continuing.</div>
+                  <div class="warn-box">⚠️ <strong>(TS-14)</strong> Exit the 5250 screen with <strong>F3</strong> before continuing.</div>
                 </div>
               </div>
             </div>
@@ -206,6 +207,53 @@ Write the plan as a Markdown file to /home/ITZUSER/FLGHT4nn/plans/FLHRS-plan.md.
           </div>
           <div class="uc-body"><div class="uc-body-inner">
             <p class="uc-desc">In this lab you explored the Flight Maintenance screen and had Bob turn a business request, Total Flight Hours, into a concrete plan across the physical file, logical file, RPG program, and 5250 display file, following the path of the existing Mileage field. Nothing was implemented: no source was edited and no object was compiled. The accepted plan is the starting point for Lab 5, where Bob finds what else the change would touch.</p>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">Lab 4 Troubleshooting</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">If something goes wrong in this lab, check the matching item below. The <strong>TS-nn</strong> number is the same one shown in the note at the step where the problem usually happens.</p>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">TS-10 — Bob works on laptop files instead of IBM i (chat scope)</div>
+                  <div class="step-desc">Click <strong>+</strong> above the Bob chat. Confirm your library is listed under <strong>New Task in Library List</strong> and select that option. Then verify the chat scope shows Library List. Bob can work on laptop files and on IBM i, and all labs target IBM i.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">TS-14 — The 5250 terminal does not open or sign on</div>
+                  <div class="step-desc">This is not blocking. Keep going; the rest of the lab does not need the 5250 screen. If you did sign on, exit the 5250 session with <strong>F3</strong> before continuing.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">TS-44 — Sign-on fails because the password was mistyped</div>
+                  <div class="step-desc">Your password is hidden as you type, so typos are easy to miss. Copy the password your instructor provided and paste it after you press <strong>Tab</strong> following your username (<strong>Command+V</strong> on a Mac, <strong>Ctrl+V</strong> on Windows).</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">TS-08 — Library not found: FLIGHT instead of FLGHT</div>
+                  <div class="step-desc">There is no “I”. The library is <code>FLGHT4nn</code>, not <code>FLIGHT4nn</code>. Use <code>FLGHT4nn</code> in every command and library name.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">5</div>
+                <div class="step-body">
+                  <div class="step-title">TS-42 — Bob’s output does not match the guide word for word</div>
+                  <div class="step-desc">Bob’s wording, order and level of detail will differ from the descriptions in this guide. That is expected. Check that the output covers the points the guide lists. If something is missing, ask Bob a follow-up in the same chat.</div>
+                </div>
+              </div>
+            </div>
           </div></div>
         </div>
 

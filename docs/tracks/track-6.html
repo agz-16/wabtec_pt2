@@ -51,7 +51,7 @@
                 <div class="step-body">
                   <div class="step-title">Verify the IBM i Testing extension</div>
                   <div class="step-desc"><strong>Why:</strong> RPGUnit is the IBM i unit-testing framework. The <strong>IBM i Testing</strong> extension is what lets VS Code/Bob discover, run, and display RPGUnit tests, so it must be present before anything else in this lab will work.</div>
-                  <div class="step-desc">The extension is included in the <strong>IBM Bob Premium Package for i</strong> installed during Setup. Open the Extensions panel (<code>Cmd+Shift+X</code> / <code>Ctrl+Shift+X</code>), search for <strong>“IBM i Testing”</strong>, and confirm it shows as <em>Installed</em>. If it is not installed, click <strong>Install</strong> now.</div>
+                  <div class="step-desc">The extension is included in the <strong>IBM Bob Premium Package for i</strong> installed during Setup. Open the Extensions panel (<code>Cmd+Shift+X</code> / <code>Ctrl+Shift+X</code>), search for <strong>“IBM i Testing”</strong>, and confirm it shows as <em>Installed</em>. If it is not installed, click <strong>Install</strong> now <strong>(TS-24)</strong>.</div>
                 </div>
               </div>
               <div class="mode-step">
@@ -87,7 +87,7 @@
                 <div class="step-body">
                   <div class="step-title">Update your library list</div>
                   <div class="step-desc"><strong>Why:</strong> IBM i finds programs and commands through the library list. <code>RPGUNIT</code> must be on it so test suites can be compiled and run, and <code>QDEVTOOLS</code> is needed for code coverage reporting. Without them, the workflows’ environment validation will fail later.</div>
-                  <div class="step-desc">Add <code>RPGUNIT</code> and <code>QDEVTOOLS</code> to your User Library List the same way you added your own library during Environment Setup — navigate to the <strong>User Library List</strong> section in the Code for IBM i extension, click the <strong>+</strong> icon, type the library name, and press <strong>Enter</strong>. Your list should include <code>FLGHT4nn</code>, <code>RPGUNIT</code>, and <code>QDEVTOOLS</code>.</div>
+                  <div class="step-desc">Add <code>RPGUNIT</code> and <code>QDEVTOOLS</code> to your User Library List the same way you added your own library during Environment Setup — navigate to the <strong>User Library List</strong> section in the Code for IBM i extension, click the <strong>+</strong> icon, type the library name, and press <strong>Enter</strong>. Your list should include <code>FLGHT4nn</code>, <code>RPGUNIT</code>, and <code>QDEVTOOLS</code>. If the workflow later fails its environment check, come back here <strong>(TS-45)</strong>.</div>
                   <div class="step-screenshot">
                     <img src="img/testing-libraries.png" alt="User Library List showing your library, RPGUNIT, and QDEVTOOLS"/>
                     <div class="step-screenshot-caption">User Library List with FLGHT4nn, RPGUNIT, and QDEVTOOLS added.</div>
@@ -160,7 +160,7 @@ end-proc;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
             <p class="uc-desc"><strong>What this workflow does:</strong> Before any test code is written, Bob analyzes your source and produces a <em>test plan</em> — a set of Markdown documents describing the module, the procedures to test, and the test cases to write. You review and approve each decision through the prompts below, so nothing is generated blindly. 6.4 turns this plan into real RPGUnit code.</p>
-            <p class="uc-desc">Click the <strong>workflow icon</strong> at the top of the Bob panel and choose <strong>RPGUnit Test Plan Creation</strong>.</p>
+            <p class="uc-desc">Click the <strong>workflow icon</strong> at the top of the Bob panel and choose <strong>RPGUnit Test Plan Creation</strong>. If Bob does not offer it, click the workflow icon yourself and pick it from the list <strong>(TS-18)</strong>.</p>
             <div class="step-screenshot">
               <img src="img/workflows-icon.png" alt="Workflows icon"/>
               <div class="step-screenshot-caption">Workflows icon at the top of the Bob panel.</div>
@@ -231,7 +231,7 @@ end-proc;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                 <div class="step-num">5</div>
                 <div class="step-body">
                   <div class="step-title">Generate the test plan documents</div>
-                  <div class="step-desc">Click <strong>Proceed</strong> to launch the subtask that generates the test plan documents. Bob runs this as a separate subtask, so you will see it inspect your source, list the existing test suites, and write the Markdown plan files into the IFS project directory. This can take a few minutes and may ask for approvals along the way.</div>
+                  <div class="step-desc">Click <strong>Proceed</strong> to launch the subtask that generates the test plan documents. Bob runs this as a separate subtask, so you will see it inspect your source, list the existing test suites, and write the Markdown plan files into the IFS project directory. This can take a few minutes and may ask for approvals along the way <strong>(TS-11)</strong>.</div>
                   <div class="step-screenshot">
                     <img src="img/lab6-plan-06-generate-test-plan.png" alt="Ready to Generate Test Plan Documents prompt"/>
                     <div class="step-screenshot-caption">Ready to Generate Test Plan Documents — click Proceed.</div>
@@ -241,7 +241,7 @@ end-proc;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                     <img src="img/lab6-plan-07-auto-approve-permissions.png" alt="Auto-approve Permissions menu"/>
                     <div class="step-screenshot-caption">Auto-approve Permissions menu at the bottom of the Bob panel.</div>
                   </div>
-                  <div class="info-box">💡 If Bob asks to run the RPGUnit Test Plan Creation workflow again at any point, select <strong>No thanks</strong>.</div>
+                  <div class="info-box">💡 <strong>(TS-25)</strong> If Bob asks to run the RPGUnit Test Plan Creation workflow again at any point, select <strong>No thanks</strong>.</div>
                   <div class="info-box">When Bob finishes, open the test plan documents it created. They are stored in the IFS directory you specified, and you will use them in 6.4. It is worth skimming them now: they describe the tests Bob intends to write in 6.4.</div>
                 </div>
               </div>
@@ -332,7 +332,7 @@ end-proc;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                     <img src="img/lab6-impl-13-final-output.png" alt="Test Results tab showing 5 passing test cases"/>
                     <div class="step-screenshot-caption">Test Results — the compilation succeeds and all test cases pass.</div>
                   </div>
-                  <div class="info-box">💡 If any tests fail, ask Bob to explain the failure and help fix it.</div>
+                  <div class="info-box">💡 <strong>(TS-26)</strong> If any tests fail, ask Bob to explain the failure and help fix it.</div>
                 </div>
               </div>
             </div>
@@ -347,6 +347,60 @@ end-proc;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
             <p class="uc-desc">In this lab you used Bob’s guided RPGUnit workflows to go from untested legacy RPG to a structured, executed test suite — creating a test plan, generating RPGUnit source members, running the suites, and iterating until tests passed. No test boilerplate written by hand.</p>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">Lab 6 Troubleshooting</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">If something goes wrong in this lab, check the matching item below. The <strong>TS-nn</strong> number is the same one shown in the note at the step where the problem usually happens.</p>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">TS-24 — IBM i Testing extension is not installed</div>
+                  <div class="step-desc">Open Extensions (<code>Cmd+Shift+X</code> / <code>Ctrl+Shift+X</code>) and search for <strong>IBM i Testing</strong>. Confirm it shows <strong>Installed</strong> (it ships with the Premium Package for i). If it does not, click <strong>Install</strong>.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">TS-18 — A Bob workflow does not launch automatically</div>
+                  <div class="step-desc">Click the <strong>workflow icon</strong> at the top of the Bob panel and select the workflow from the list. Make sure the chat scope is <strong>Library List (QSYS)</strong> (TS-10).</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">TS-45 — RPGUnit environment validation fails</div>
+                  <div class="step-desc">IBM i finds RPGUnit through the library list. Add <code>RPGUNIT</code> and <code>QDEVTOOLS</code> to your User Library List the same way you added <code>FLGHT4nn</code> in Setup. The list should include <code>FLGHT4nn</code>, <code>RPGUNIT</code> and <code>QDEVTOOLS</code>. Also confirm RPGUnit is installed under <strong>Components</strong> in your connection settings (step 6.1).</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">TS-25 — Bob offers to run the Test Plan Creation workflow again</div>
+                  <div class="step-desc">Select <strong>No thanks</strong>.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">5</div>
+                <div class="step-body">
+                  <div class="step-title">TS-11 — Bob pauses and waits</div>
+                  <div class="step-desc">Bob may pause for approval, for example to read files or write a report. Click <strong>Approve</strong> each time to continue.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">6</div>
+                <div class="step-body">
+                  <div class="step-title">TS-26 — Generated tests fail</div>
+                  <div class="step-desc">Ask Bob to explain the failure and help fix it. Bob may edit and re-run the tests more than once.</div>
+                </div>
+              </div>
+            </div>
           </div></div>
         </div>
 

@@ -30,9 +30,9 @@
   <div class="card-detail">
     <div class="card-detail-inner">
       <div class="detail-intro">The Lab 4 plan names the four objects that will change. Before anyone changes them, you need to know what <em>else</em> depends on them. In this lab Bob finds every program, file, and screen that references those objects, gives each a verdict, and writes the findings and the evidence to a report. Bob only reads and searches. It does not modify or compile anything. The report is the deliverable.
-        <div class="info-box mt-m"><strong>This lab continues Lab 4.</strong> Use the same library, <code>FLGHT4nn</code>, and ideally the same Bob chat, so Bob still has the plan you accepted at the end of Lab 4. That plan is saved at <code>/home/ITZUSER/FLGHT4nn/plans/FLHRS-plan.md</code>. If the file is missing, ask Bob to save the Lab 4 plan to that path before you continue.</div>
+        <div class="info-box mt-m"><strong>This lab continues Lab 4.</strong> Use the same library, <code>FLGHT4nn</code>, and ideally the same Bob chat, so Bob still has the plan you accepted at the end of Lab 4. That plan is saved at <code>/home/ITZUSER/FLGHT4nn/plans/FLHRS-plan.md</code>. If the file is missing, ask Bob to save the Lab 4 plan to that path before you continue <strong>(TS-46)</strong>.</div>
         <div class="warn-box mt-m">⚠️ <strong>This lab is read-only.</strong> Bob does not edit source, compile, or change any object in your library. The only file Bob creates is the impact analysis report.</div>
-        <div class="info-box mt-m"><strong>Before you begin:</strong> In the Bob chat panel, verify that you are in <strong>IBM i Developer</strong> mode, set scope to <strong>Library List (QSYS)</strong>, and confirm <code>FLGHT4nn</code> is on the library list. If Bob works on local laptop files instead, click <strong>+</strong> above the chat, select <strong>New Task in Library List</strong> with your library listed, and check that the scope shows Library List.</div>
+        <div class="info-box mt-m"><strong>Before you begin:</strong> In the Bob chat panel, verify that you are in <strong>IBM i Developer</strong> mode, set scope to <strong>Library List (QSYS)</strong>, and confirm <code>FLGHT4nn</code> is on the library list. If Bob works on local laptop files instead, click <strong>+</strong> above the chat, select <strong>New Task in Library List</strong> with your library listed, and check that the scope shows Library List <strong>(TS-10)</strong>.</div>
       </div>
 
       <div class="use-cases">
@@ -49,7 +49,7 @@
                 <div class="step-num">1</div>
                 <div class="step-body">
                   <div class="step-title">Open the Understand Dashboard</div>
-                  <div class="step-desc">In Bob, look at the <strong>Activity Bar</strong>, the vertical strip of icons at the far left edge of the window, and click the <strong>Understand</strong> icon. If you do not see the icon, open the command palette with <strong>Cmd+Shift+P</strong> (Mac) or <strong>Ctrl+Shift+P</strong> (Windows), type <strong>get started with understand</strong>, and select <strong>IBM Bob Premium Package for i: Get Started with Understand</strong>. The dashboard opens in the main editor area.</div>
+                  <div class="step-desc">In Bob, look at the <strong>Activity Bar</strong>, the vertical strip of icons at the far left edge of the window, and click the <strong>Understand</strong> icon. If you do not see the icon, open the command palette with <strong>Cmd+Shift+P</strong> (Mac) or <strong>Ctrl+Shift+P</strong> (Windows), type <strong>get started with understand</strong>, and select <strong>IBM Bob Premium Package for i: Get Started with Understand</strong>. The dashboard opens in the main editor area <strong>(TS-36)</strong>.</div>
                   <div class="step-screenshot">
                     <img src="img/lab5-understand-icon.png" alt="Understand icon in the Bob Activity Bar"/>
                     <div class="step-screenshot-caption">Click the <strong>Understand</strong> icon in the Activity Bar</div>
@@ -71,7 +71,7 @@
                 <div class="step-num">3</div>
                 <div class="step-body">
                   <div class="step-title">Add your library as an application</div>
-                  <div class="step-desc">If an application named <code>FLGHT4nn</code> is already listed and shows <strong>SCANNED</strong>, go to step 5.2. Otherwise, click <strong>+ Add application</strong>, set the application name to <code>FLGHT4nn</code>, select the library <code>FLGHT4nn</code>, click <strong>+ Add</strong>, and then click <strong>Add application</strong>.</div>
+                  <div class="step-desc">If an application named <code>FLGHT4nn</code> is already listed and shows <strong>SCANNED</strong>, go to step 5.2 <strong>(TS-17)</strong>. Otherwise, click <strong>+ Add application</strong>, set the application name to <code>FLGHT4nn</code>, select the library <code>FLGHT4nn</code>, click <strong>+ Add</strong>, and then click <strong>Add application</strong>.</div>
                   <div class="step-screenshot">
                     <img src="img/lab5-add-application.png" alt="Click the Applications tab, then Add application, in the Understand Dashboard"/>
                     <div class="step-screenshot-caption">Click the <strong>Applications</strong> tab, then <strong>Add application</strong>, if you do not see it</div>
@@ -90,8 +90,8 @@
                 </div>
               </div>
             </div>
-            <div class="info-box mt-l">💡 If you cannot install the Understand component, enter <code>UNDERLIB</code> in the <strong>Change Install Library</strong> option.</div>
-            <div class="info-box mt-m">💡 Understand shows the library as it was at the last scan. If you change anything in <code>FLGHT4nn</code>, scan it again before you rely on the results.</div>
+            <div class="info-box mt-l">💡 <strong>(TS-16)</strong> If you cannot install the Understand component, enter <code>UNDERLIB</code> in the <strong>Change Install Library</strong> option.</div>
+            <div class="info-box mt-m">💡 <strong>(TS-43)</strong> Understand shows the library as it was at the last scan. If you change anything in <code>FLGHT4nn</code>, scan it again before you rely on the results.</div>
           </div></div>
         </div>
 
@@ -146,9 +146,9 @@ Before you start, check that an Understand application contains FLGHT4nn and sho
 5. Recommend a build and recompile order, and a test checklist for the screens and programs that are affected.
 
 Write the report as Markdown to /home/ITZUSER/FLGHT4nn/docs/impact-analysis/FLHRS-impact-analysis.md with these sections: Summary, Change Scope, Affected Objects (table with columns Object | Type | Library | Verdict | Reason | Evidence), Counts per Verdict, Data Risks, Recommended Build Order, Test Checklist, Blind Spots (what an object scan cannot see, and any source/object mismatches), and Open Questions. Create the directory and file with a shell command if the edit tools cannot write to the IFS path. Do not ask me questions; if something is unclear, make a reasonable assumption and list it under Open Questions. Then show me the Summary and the Affected Objects table in the chat.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="info-box">Bob may pause and ask for approval to read files or write the report. Click <strong>Approve</strong> each time to continue.</div>
-                  <div class="info-box">💡 If Bob asks what the report should contain, or shows you a menu of options, choose <strong>A different task, which I will describe next</strong> and paste the prompt again. Always send the task in the same message as the file path.</div>
-                  <div class="info-box">💡 If a search fails with a connection error, ask Bob to search one source file at a time. This is usually caused by server load and does not mean the analysis has failed.</div>
+                  <div class="info-box"><strong>(TS-11)</strong> Bob may pause and ask for approval to read files or write the report. Click <strong>Approve</strong> each time to continue.</div>
+                  <div class="info-box">💡 <strong>(TS-37)</strong> If Bob asks what the report should contain, or shows you a menu of options, choose <strong>A different task, which I will describe next</strong> and paste the prompt again. Always send the task in the same message as the file path.</div>
+                  <div class="info-box">💡 <strong>(TS-38)</strong> If a search fails with a connection error, ask Bob to search one source file at a time. This is usually caused by server load and does not mean the analysis has failed.</div>
                 </div>
               </div>
             </div>
@@ -170,7 +170,7 @@ Write the report as Markdown to /home/ITZUSER/FLGHT4nn/docs/impact-analysis/FLHR
               <li>Explain what happens to existing flight records when the new field is added.</li>
               <li>End with a build order (<code>CHGPF FLIGHTS</code>, <code>CRTLF FLIGHTSZ</code>, <code>CRTDSPF FRS021DF</code>, <code>CRTRPGPGM FRS021</code>, followed by the follow-up recompiles), a test checklist, and a <strong>Blind Spots</strong> section.</li>
             </ul>
-            <div class="info-box mt-m">Other programs being affected is expected. Record them as follow-up work. Do not update or compile them in this lab.</div>
+            <div class="info-box mt-m"><strong>(TS-21)</strong> Other programs being affected is expected. Record them as follow-up work. Do not update or compile them in this lab.</div>
             <div class="info-box mt-m">💡 If the report misses something you expect, ask Bob a follow-up in the same chat, for example: <em>"Which programs read FLIGHTSZ with a program-described record length? Show the file specs."</em> Then ask Bob to update the report.</div>
 
             <p class="uc-desc mt-l"><strong>What the analysis cannot see.</strong> Use the report as a starting point and have someone who knows the application review it. Keep these limits in mind:</p>
@@ -193,6 +193,88 @@ Write the report as Markdown to /home/ITZUSER/FLGHT4nn/docs/impact-analysis/FLHR
           </div>
           <div class="uc-body"><div class="uc-body-inner">
             <p class="uc-desc">In this lab you scanned your library in Understand and had Bob find every program, file, and screen that the planned Total Flight Hours change would touch. Each one got a verdict with evidence, and Bob stated what the scan cannot see. Nothing was implemented: no source was edited and no object was compiled. The impact analysis report is the final output of Labs 4 and 5, and it gives your team the scope, risk, build order, and test checklist before any code is changed.</p>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">Lab 5 Troubleshooting</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">If something goes wrong in this lab, check the matching item below. The <strong>TS-nn</strong> number is the same one shown in the note at the step where the problem usually happens.</p>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">TS-10 — Bob works on laptop files instead of IBM i (chat scope)</div>
+                  <div class="step-desc">Click <strong>+</strong> above the Bob chat. Confirm your library is listed under <strong>New Task in Library List</strong> and select that option. Then verify the chat scope shows Library List. Bob can work on laptop files and on IBM i, and all labs target IBM i.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">TS-46 — The Lab 4 plan file is missing</div>
+                  <div class="step-desc">Use the same library, <code>FLGHT4nn</code>, and ideally the same Bob chat as Lab 4. The plan should be at <code>/home/ITZUSER/FLGHT4nn/plans/FLHRS-plan.md</code>. If the file is missing, ask Bob to save the Lab 4 plan to that path before you continue.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">TS-36 — Understand icon is not in the Activity Bar</div>
+                  <div class="step-desc">Open the command palette with <strong>Cmd+Shift+P</strong> (Mac) or <strong>Ctrl+Shift+P</strong> (Windows), type <strong>get started with understand</strong>, and select <strong>IBM Bob Premium Package for i: Get Started with Understand</strong>.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">TS-17 — Cannot find the Add application option in Understand</div>
+                  <div class="step-desc">Click the <strong>Applications</strong> tab, then <strong>+ Add application</strong>. If an application named <code>FLGHT4nn</code> is already listed and shows <strong>SCANNED</strong>, skip adding and scanning and go to step 5.2.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">5</div>
+                <div class="step-body">
+                  <div class="step-title">TS-16 — The Understand component will not install</div>
+                  <div class="step-desc">Enter <code>UNDERLIB</code> in the <strong>Change Install Library</strong> option.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">6</div>
+                <div class="step-body">
+                  <div class="step-title">TS-43 — Understand results look out of date or the scan is missing</div>
+                  <div class="step-desc">Understand shows the library as it was at the last scan. If you change anything in <code>FLGHT4nn</code>, scan it again before you rely on the results. If no application for <code>FLGHT4nn</code> shows <strong>SCANNED</strong>, scan it. Do not use another library’s scan.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">7</div>
+                <div class="step-body">
+                  <div class="step-title">TS-11 — Bob pauses and waits</div>
+                  <div class="step-desc">Bob may pause for approval, for example to read files or write a report. Click <strong>Approve</strong> each time to continue.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">8</div>
+                <div class="step-body">
+                  <div class="step-title">TS-37 — Bob asks what the report should contain or shows a menu</div>
+                  <div class="step-desc">Choose <strong>A different task, which I will describe next</strong> and paste the prompt again. Always send the task in the same message as the file path.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">9</div>
+                <div class="step-body">
+                  <div class="step-title">TS-38 — A search fails with a connection error</div>
+                  <div class="step-desc">Ask Bob to search one source file at a time. This is usually caused by server load and does not mean the analysis has failed.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">10</div>
+                <div class="step-body">
+                  <div class="step-title">TS-21 — Other programs are also affected by the change</div>
+                  <div class="step-desc">This is expected. Programs such as <code>FRS003</code>, <code>FRS413</code> and <code>BFLGHT</code> may also use the files being changed. Record them as follow-up work. Do not update or compile them in this lab.</div>
+                </div>
+              </div>
+            </div>
           </div></div>
         </div>
 
