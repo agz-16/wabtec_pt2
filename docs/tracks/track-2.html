@@ -1,25 +1,22 @@
 <div class="bubble-card track-2" id="card-2">
   <div class="card-summary">
-    <div class="card-icon" aria-label="RPG modernization">
+    <div class="card-icon" aria-label="Production support">
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--c2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>
       </svg>
     </div>
     <div class="card-text">
       <div class="card-label">Lab 3</div>
-      <div class="card-title">Program-Level Explanation &amp; Modernization</div>
+      <div class="card-title">Production Support and Impact Analysis</div>
       <div class="card-desc">
-        Take a 30-year-old RPG program and bring it up to modern standards with Bob’s help.
+        Start from a symptom, not from the code, and let Bob trace the likely path, the affected programs and the dependencies into an investigation report.
         <p class="mt-s"><strong>What you’ll do:</strong></p>
-        <p class="mt-xs"><strong>1. Understand the program.</strong> Ask Bob to explain a legacy OPM RPG program in plain English: what it does, how it works, and which files and programs it depends on.</p>
-        <p class="mt-xs"><strong>2. Modernize it.</strong> Use Bob’s guided RPG Modernization workflow to convert the fixed-format OPM code to modern free-format ILE RPG.</p>
-        <p class="mt-xs"><strong>3. Compile it.</strong> Let Bob compile the new program and, if there are errors, help you find and fix them.</p>
-        <p class="mt-s"><strong>Why it matters:</strong> Most IBM i shops have older programs that only a few people still understand. This lab shows how Bob can explain that code in minutes and modernize it into something today’s developers can easily read and maintain.</p>
+        <p class="mt-xs"><strong>1. Investigate a compilation failure.</strong> Ask Bob why <code>CRTBNDRPG</code> fails during file declaration binding in <code>FRS021</code>, then save and open the report.</p>
+        <p class="mt-xs"><strong>2. Investigate a runtime key mismatch.</strong> Ask Bob why the airline lookup fails to match records, then save and open the report.</p>
+        <p class="mt-s"><strong>Why it matters:</strong> When production breaks, the first job is working out where to look. Bob can follow a symptom through the source, files and dependencies and hand you a ranked list of likely causes and next checks. You do not change any code in this lab.</p>
       </div>
       <div class="card-meta">
-        <span class="card-tag">~15 min</span>
-        <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
-        <span class="card-tag">RPG Modernization workflow</span>
+        <span class="mode-pill mode-pill--agent">Agent mode</span>
       </div>
     </div>
     <div class="card-chevron" aria-hidden="true">
@@ -30,14 +27,13 @@
   <div class="card-detail">
     <div class="card-detail-inner">
 
-      <div class="detail-intro">Explain and modernize <code>FRS409</code> — the Order Modification Confirmation Window — from classic OPM RPG to modern free-format ILE RPG, then compile it directly on your IBM i.</div>
+      <div class="detail-intro">During modernization of the Flight Maintenance Schedule program (<code>FRS021</code>), developers report two distinct critical defects:<br/>1. Compilation Failure: <code>CRTBNDRPG</code> fails during file declaration binding.<br/>2. Runtime Key Mismatch: Airline lookup validation fails to match records.<br/><br/>Note: In this lab, you will identify and analyze the defect without modifying or applying the fix to the source code.</div>
 
       <div class="use-cases">
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">3.1 — Understand FRS409</div>
-            <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
+            <div class="uc-title">3.1 — Compilation Failure Analysis</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
@@ -45,36 +41,60 @@
               <div class="mode-step">
                 <div class="step-num">1</div>
                 <div class="step-body">
-                  <div class="step-title">Open FRS409 in the Object Browser</div>
-                  <div class="step-desc">In the Object Browser, expand the <code>FLGHT4nn</code> filter → <code>qrpgsrc</code> source file, and click <code>frs409.rpg</code> to open the source in the editor.</div>
-                  <div class="step-screenshot"><img src="img/expand-2.png" alt="Expanding the FLGHT4nn filter and opening frs409.rpg in qrpgsrc"/></div>
-                  <div class="info-box">💡 Notice the classic fixed-format OPM RPG style: F-specs at the top, indicator definitions, a workstation data structure (<code>WSDS</code>), <code>*ENTRY PLIST</code> with two parameters (<code>ORDER#</code> and <code>ENDYN</code>), and a <code>DOUEQ</code> / <code>CASEQ</code> dispatch loop handling F3, F12, and Enter keys.</div>
+                  <div class="step-title">Connect to the i Server</div>
                 </div>
               </div>
               <div class="mode-step">
                 <div class="step-num">2</div>
                 <div class="step-body">
-                  <div class="step-title">Open Bob chat and verify IBM i Developer mode</div>
-                  <div class="step-desc">With <code>FRS409.RPG</code> open in the editor, open the Bob chat panel, click the mode selector at the bottom, and choose <strong>IBM i Developer</strong>.</div>
-                  <div class="step-screenshot"><img src="img/409-chat.jpeg" alt="Bob chat panel with IBM i Developer mode selected"/></div>
+                  <div class="step-title">Open the IBM Bob chat</div>
+                  <div class="step-desc">At the bottom of the Bob chat, set the scope to <strong>Library List</strong>.</div>
+                  <div class="step-screenshot"><img src="img/lab3-scope-library-list.png" alt="Bob chat input showing Agent mode and the Library List scope"/></div>
                 </div>
               </div>
               <div class="mode-step">
                 <div class="step-num">3</div>
                 <div class="step-body">
-                  <div class="step-title">Ask Bob what the program does</div>
-                  <div class="step-desc">With <code>FRS409</code> open in the editor, type in the Bob chat:</div>
-                  <div class="step-prompt"><pre>What does this program do?</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-screenshot"><img src="img/sendbob.jpeg" alt="Sending the prompt to Bob"/></div>
-                  <div class="info-box">Bob will explain that <code>FRS409</code> is the <strong>Order Modification Confirmation Window</strong> — an OPM RPG program that displays a confirmation popup when a user modifies an order. It handles F3 (Exit), F12 (Cancel), and Enter key inputs via a DOUEQ loop with CASEQ dispatch subroutines.</div>
+                  <div class="step-title">Copy and paste the prompt</div>
+                  <div class="step-desc">Paste this prompt into the Bob chat:</div>
+                  <div class="step-prompt"><pre>Create a detailed technical investigation report for the following IBM i compilation failure:
+Issue: CRTBNDRPG fails during file declaration binding.
+Start with the compilation symptom and trace the issue through the relevant source code, file declarations, external file descriptions, record formats, fields, dependencies, and referenced objects.
+Analyze the repository and available IBM i artifacts to:
+    Identify the source member and program associated with the compilation failure.
+    Locate the file declaration that is causing or most likely contributing to the failure.
+    Trace how the affected file, record format, and fields are referenced throughout the source code.
+    Identify the likely compilation and execution path involving the affected component.
+    Identify all programs, procedures, copy members, files, data structures, and other dependencies that could be affected.
+    Look for recent or potentially incompatible changes to file definitions, record formats, field names, field types, field lengths, key definitions, or externally described data structures.
+    Determine whether the source code and the current IBM i object definitions appear to be inconsistent.
+    Identify the most probable root causes and rank them based on the available evidence.
+    Recommend the specific source files, IBM i objects, definitions, and dependencies that should be investigated or validated next.
+    Suggest concrete validation steps and IBM i commands, where appropriate, to confirm or eliminate each likely cause.
+For every finding, provide the specific source member, program, file, field, procedure, or dependency involved when that information is available. Do not assume a root cause without evidence. Clearly separate:
+    • Confirmed findings
+    • Likely execution or dependency path
+    • Probable root causes
+    • Affected components
+    • Recommended investigation steps
+    • Suggested validation commands
+Conclude with a concise root-cause hypothesis and a prioritized investigation plan, starting with the checks most likely to identify the compilation failure quickly.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="info-box">Bob traces the compile failure through the source, file declarations and dependencies. The report separates confirmed findings, the likely execution or dependency path, probable root causes, affected components, recommended investigation steps and suggested validation commands. It ends with a root-cause hypothesis and a prioritized investigation plan.</div>
                 </div>
               </div>
               <div class="mode-step">
                 <div class="step-num">4</div>
                 <div class="step-body">
-                  <div class="step-title">Review the output Bob gives</div>
-                  <div class="step-desc">Bob reads the open source member and returns a complete breakdown of what FRS409 does.</div>
-                  <div class="step-screenshot"><img src="img/409-output.jpeg" alt="Bob's breakdown of what FRS409 does"/></div>
+                  <div class="step-title">Save the report</div>
+                  <div class="step-desc">When Bob finishes, the report appears as a card in the chat. Click <strong>Save to workspace</strong> on the card, then choose the folder and save it.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">5</div>
+                <div class="step-body">
+                  <div class="step-title">Open the report</div>
+                  <div class="step-desc">Click <strong>Open</strong> on the report card to read it.</div>
+                  <div class="step-screenshot"><img src="img/lab3-compile-report.png" alt="Technical investigation report for the CRTBNDRPG compilation failure"/></div>
                 </div>
               </div>
             </div>
@@ -83,7 +103,7 @@
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">3.2 — Modernize FRS409 Using the RPG Modernization Workflow</div>
+            <div class="uc-title">3.2 — Runtime Key Mismatch Analysis</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
@@ -91,79 +111,68 @@
               <div class="mode-step">
                 <div class="step-num">1</div>
                 <div class="step-body">
-                  <div class="step-title">Ask Bob to modernize the program</div>
-                  <div class="step-desc">With <code>FRS409</code> still open in the editor, type in the Bob chat:</div>
-                  <div class="step-prompt"><pre>Can you modernize this program using the RPG Modernization workflow?</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="info-box">Bob recognizes the fixed-format OPM RPG code and launches the <strong>RPG Modernization (Fixed to Free Format)</strong> workflow. Choose <strong>Start workflow</strong>.</div>
-                  <div class="info-box">💡 <strong>You can also launch the workflow manually:</strong> click the <strong>workflow icon</strong> at the top of the Bob panel and select <strong>RPG Modernization (Fixed to Free Format)</strong>. Make sure your scope is set to <strong>Library List (QSYS)</strong> so Bob targets the IBM i source.
-                    <div class="step-screenshot" style="margin-top:8px">
-                      <img src="img/workflow_icon.png" alt="Workflow icon at the top of the Bob panel"/>
-                      <div class="step-screenshot-caption">Click the workflow icon at the top of the Bob panel to launch workflows manually</div>
-                    </div>
-                  </div>
+                  <div class="step-title">Open the IBM Bob chat</div>
+                  <div class="step-desc">Set the scope to <strong>Library List</strong> again, as you did in 3.1.</div>
+                  <div class="step-screenshot"><img src="img/lab3-scope-library-list.png" alt="Bob chat input showing Agent mode and the Library List scope"/></div>
                 </div>
               </div>
               <div class="mode-step">
                 <div class="step-num">2</div>
                 <div class="step-body">
-                  <div class="step-title">Fill in the workflow form</div>
-                  <div class="step-desc">The workflow form opens. Fill in the details:
-                    <ul class="detail-list">
-                      <li><strong>Source file:</strong> <code>FLGHT4nn/QRPGSRC</code></li>
-                      <li><strong>Source member:</strong> <code>FRS409</code> (Bob pre-fills from the open editor)</li>
-                    </ul>
-                    Accept the other defaults and click <strong>Analyze Member</strong>. Bob will spin up a subagent to convert the fixed-format RPG to modern free-format ILE RPG, then run the Code for IBM i compile action for ILE RPG, triggering a <code>CRTBNDRPG</code> command on your LPAR. Watch the output in the terminal panel.
-                  </div>
-                  <div class="step-screenshot"><img src="img/start-workflow.jpeg" alt="RPG Modernization workflow detecting the active RPG member"/></div>
+                  <div class="step-title">Copy and paste the prompt</div>
+                  <div class="step-desc">Paste this prompt into the Bob chat:</div>
+                  <div class="step-prompt"><pre>Create a detailed issue investigation report for the following IBM i runtime problem:
+Issue: Runtime Key Mismatch: Airline lookup validation fails to match records.
+Start with the production symptom and trace the airline lookup through the application to determine where and why the lookup key fails to match the expected record.
+Analyze the available source code, files, fields, programs, procedures, and dependencies to:
+
+Identify the program, procedure, or source member responsible for the airline lookup and validation.
+Identify the file being searched and the key field or fields used for the lookup.
+Trace how the lookup key is created, populated, transformed, passed, and compared at runtime.
+Identify the likely execution path from the production symptom to the file access operation and validation result.
+Determine whether the runtime key definition matches the corresponding file field definition, including data type, length, format, case, leading or trailing spaces, padding, and other relevant attributes.
+Identify any data structures, parameters, copy members, externally described files, or intermediate fields that could alter the lookup value.
+Identify all programs, procedures, files, fields, and dependencies that participate in or could be affected by the lookup.
+Look for conditions that could cause a valid airline record to fail matching, including key construction errors, field-definition mismatches, data conversion, incorrect record formats, unexpected data, or validation logic.
+Rank the most probable root causes based on evidence found in the source code and available artifacts.
+Recommend specific validation steps to confirm or eliminate each probable cause.
+For each finding, identify the specific program, source member, procedure, file, field, or dependency involved whenever that information is available.
+Clearly separate:
+
+Production Symptom
+Likely Execution Path
+Lookup Key Construction and Flow
+File and Field Definitions
+Affected Programs and Files
+Dependencies
+Confirmed Findings
+Probable Root Causes
+Recommended Investigation Steps
+Do not provide only a generic explanation of lookup failures. Trace the actual application logic and connect each conclusion to specific evidence found in the code, file definitions, or application artifacts.
+Conclude the report with:
+Most Likely Root Cause:
+Provide the strongest evidence-based explanation for why the airline lookup fails to match existing records.
+Potential Impact:
+Identify the programs, files, fields, and business functions that could be affected.
+Next Three Actions:
+List the three highest-priority technical actions an IBM i developer should perform to validate and resolve the issue.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="info-box">Bob follows the airline lookup from the production symptom to the file access and validation result. The report covers the production symptom, likely execution path, lookup key construction and flow, file and field definitions, affected programs and files, dependencies, confirmed findings, probable root causes and recommended investigation steps. It closes with the most likely root cause, the potential impact and the next three actions.</div>
                 </div>
               </div>
               <div class="mode-step">
                 <div class="step-num">3</div>
                 <div class="step-body">
-                  <div class="step-title">Confirm the output location</div>
-                  <div class="step-desc">When Bob prompts <strong>"Confirm Output Member Location"</strong>, ensure the path contains your library number. Approve the requested tasks. Bob will place the modernized source at <code>FLGHT4nn/QRPGLESRC/FRS409.RPGLE</code>.</div>
-                  <div class="step-screenshot"><img src="img/output-workflow.jpeg" alt="Subagent compile output and Confirm Output Member Location prompt"/></div>
+                  <div class="step-title">Save the report</div>
+                  <div class="step-desc">When Bob finishes, the report appears as a card in the chat. Click <strong>Save to workspace</strong> on the card, then choose the folder and save it.</div>
+                  <div class="step-screenshot"><img src="img/lab3-save-runtime-report.png" alt="Report card with the Save to workspace button"/></div>
                 </div>
               </div>
               <div class="mode-step">
                 <div class="step-num">4</div>
                 <div class="step-body">
-                  <div class="step-title">Review and Approve tasks</div>
-                  <div class="step-desc">Bob analyzes the intermediate source file and generates a detailed conversion plan presented as a Todo List.
-                    <ul class="detail-list">
-                      <li>Review the proposed plan carefully to ensure it aligns with your intended modernization approach.</li>
-                      <li>Once the plan has been reviewed, click <strong>Approve todo tools for task</strong>.</li>
-                      <li>Bob will begin executing the conversion workflow.</li>
-                    </ul>
-                    During implementation, Bob may request approval before performing certain actions such as writing files, running compile commands, or fixing errors. Review these requests and approve them as needed to allow Bob to continue the modernization process.
-                  </div>
-                  <div class="step-screenshot"><img src="img/approve-task.jpeg" alt="Approving the todo tools for the task"/></div>
-                </div>
-              </div>
-            </div>
-          </div></div>
-        </div>
-
-        <div class="use-case">
-          <div class="use-case-header">
-            <div class="uc-title">3.3 — Review the Modernization Summary</div>
-            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
-          </div>
-          <div class="uc-body"><div class="uc-body-inner">
-            <div class="mode-steps">
-              <div class="mode-step">
-                <div class="step-num">1</div>
-                <div class="step-body">
-                  <div class="step-desc">Bob automatically generates a <strong>Modernization Summary Report</strong> in the chat, including: what was changed and why, lines of code before vs. after, opcode-by-opcode conversion notes, and the compilation result.</div>
-                  <div class="info-box">🔍 <strong>Attention to detail:</strong> At the bottom of the Bob chat panel, click the <strong>File Changed</strong> item to see the diff for <code>FRS409.RPGLE</code>. In the Object Browser, right-click <code>FRS409.PGM</code> → <strong>Detail</strong> to check the new compile timestamp.</div>
-                </div>
-              </div>
-              <div class="mode-step">
-                <div class="step-num">2</div>
-                <div class="step-body">
-                  <div class="step-title">(OPTIONAL) Save the report in your workspace</div>
-                  <div class="step-desc">If you would like to keep a copy of the modernization summary on the IBM i IFS, ask Bob to save it:</div>
-                  <div class="step-prompt"><pre>Save this modernization summary report to /home/ITZUSER/FLGHT4nn_FRS409_REPORT.md on the IBM i.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-title">Open the report</div>
+                  <div class="step-desc">Click <strong>Open</strong> on the report card to read it.</div>
+                  <div class="step-screenshot"><img src="img/lab3-runtime-report.png" alt="Runtime investigation report for the airline lookup key mismatch"/></div>
                 </div>
               </div>
             </div>
@@ -176,13 +185,7 @@
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">🎉 <strong>Nice work!</strong> In this exercise, you:</p>
-            <ul class="detail-list">
-              <li><strong>Understood</strong> a 30-year-old OPM RPG program with Bob’s plain-English explanation</li>
-              <li><strong>Modernized</strong> it to free-format ILE RPG using Bob’s guided workflow</li>
-              <li><strong>Compiled</strong> it directly on your IBM i, with Bob helping fix any errors</li>
-            </ul>
-            <p class="uc-desc">Your modernized program is saved at <code>FLGHT4nn/QRPGLESRC/FRS409.RPGLE</code>. Open it next to the original to see the difference.</p>
+            <p class="uc-desc">In this lab you identified and analyzed two defects in <code>FRS021</code>: a <code>CRTBNDRPG</code> compilation failure and a runtime airline lookup key mismatch, without modifying the source code.</p>
           </div></div>
         </div>
 
